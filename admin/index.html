@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – SeppDev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../theme.js?v=3"></script>
+</head>
+<body>
+
+<header class="wrap site-head">
+  <a class="brand" href="../">SeppDev</a>
+  <nav class="site-nav" aria-label="Hauptmenü">
+    <a href="../">Zur Webseite</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1 style="font-size:clamp(2rem,5vw,3rem);">Admin</h1>
+
+  <section id="login">
+    <form id="form" autocomplete="on" style="display:grid; gap:0.9rem; max-width:22rem;">
+      <label>Benutzername<br><input id="u" name="username" autocomplete="username" required style="width:100%; padding:0.6rem; font:inherit;"></label>
+      <label>Passwort<br><input id="p" name="password" type="password" autocomplete="current-password" required style="width:100%; padding:0.6rem; font:inherit;"></label>
+      <button class="btn" type="submit">Anmelden</button>
+      <p id="err" role="alert" style="color:var(--ink-soft); margin:0;" hidden>Benutzername oder Passwort stimmt nicht.</p>
+    </form>
+  </section>
+
+  <section id="inhalt" hidden>
+    <p class="section-lede">Seiten im Admin-Bereich</p>
+    <ul id="liste" style="list-style:none; padding:0; display:grid; gap:0.75rem;"></ul>
+    <p><button type="button" class="btn btn-ghost btn-plain btn-small" id="out">Abmelden</button></p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© 2026 SeppDev</span>
+  </div>
+</footer>
+
+<script src="admin.js?v=1"></script>
+<script>
+(function () {
+  var login = document.getElementById('login'), inhalt = document.getElementById('inhalt');
+  function zeige(menu) {
+    var ul = document.getElementById('liste'); ul.innerHTML = '';
+    menu.forEach(function (m) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = 'seite.html?p=' + encodeURIComponent(m.id); a.textContent = m.titel; a.style.fontWeight = '600';
+      li.appendChild(a);
+      if (m.text) { var s = document.createElement('div'); s.style.color = 'var(--ink-soft)'; s.textContent = m.text; li.appendChild(s); }
+      ul.appendChild(li);
+    });
+    login.hidden = true; inhalt.hidden = false;
+  }
+  if (SDAdmin.key()) SDAdmin.menu().then(zeige).catch(function () { SDAdmin.logout(); });
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('err'); err.hidden = true;
+    SDAdmin.login(document.getElementById('u').value.trim(), document.getElementById('p').value).then(zeige).catch(function () { err.hidden = false; });
+  });
+  document.getElementById('out').addEventListener('click', function () { SDAdmin.logout(); location.reload(); });
+})();
+</script>
+</body>
+</html>

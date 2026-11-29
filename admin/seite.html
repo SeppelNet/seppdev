@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin – SeppDev</title>
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../theme.js?v=3"></script>
+  <style>
+    body { margin: 0; }
+    .adm-bar { display: flex; gap: 1rem; align-items: center; padding: 0.6rem 1rem; border-bottom: 1px solid var(--rule); background: var(--card); }
+    .adm-bar a { color: var(--ink); }
+    #rahmen[hidden] { display: none; }
+    #rahmen { display: block; width: 100%; height: calc(100vh - 3rem); border: 0; background: #fff; }
+  </style>
+</head>
+<body>
+<div class="adm-bar"><a href="index.html">← Admin</a><span id="titel" style="color:var(--ink-soft);"></span></div>
+<iframe id="rahmen" sandbox="allow-scripts allow-popups" title="Admin-Seite" hidden></iframe>
+<p id="fehler" class="wrap" hidden>Bitte zuerst <a href="index.html">anmelden</a>.</p>
+<script src="admin.js?v=1"></script>
+<script>
+(function () {
+  var id = (new URLSearchParams(location.search).get('p') || '').replace(/[^a-z0-9-]/g, '');
+  function fehler() { document.getElementById('fehler').hidden = false; }
+  if (!id || !SDAdmin.key()) return fehler();
+  SDAdmin.page(id).then(function (html) {
+    var f = document.getElementById('rahmen'); f.srcdoc = html; f.hidden = false;
+    SDAdmin.menu().then(function (m) { m.forEach(function (x) { if (x.id === id) document.getElementById('titel').textContent = x.titel; }); });
+  }).catch(fehler);
+})();
+</script>
+</body>
+</html>
