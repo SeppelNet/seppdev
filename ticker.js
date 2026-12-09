@@ -5,10 +5,10 @@
   var me = document.currentScript;
   var base = me && me.getAttribute('src') ? me.getAttribute('src').replace(/ticker\.js.*$/, '') : '';
   var items = [
-    { b: 'Im Play Store:', t: 'AuftragsBuch – Aufträge, Arbeitszeit, Fahrtstrecke und Abrechnung.', l: 'Mehr erfahren', h: base + 'einsatzbuch/' },
-    { b: 'Im Play Store:', t: 'StreckenBuch – Fahrtenbuch mit Tempolimit und Tankpreisen.', l: 'Mehr erfahren', h: base + 'streckenbuch/' },
-    { b: 'Im Play Store:', t: 'FamilienBuch – Familienkalender, Planer und Ausgaben.', l: 'Mehr erfahren', h: base + 'familienbuch/' },
-    { b: 'Im Play Store:', t: 'KassenBuch – Konten, Buchungen und Darlehen.', l: 'Mehr erfahren', h: base + 'kassenbuch/' }
+    { b: 'Beta-Test:', t: 'AuftragsBuch sucht neue Tester.', l: 'Jetzt mitmachen', h: base + 'einsatzbuch/#testen' },
+    { b: 'Beta-Test:', t: 'StreckenBuch sucht neue Tester.', l: 'Jetzt mitmachen', h: base + 'streckenbuch/#testen' },
+    { b: 'Beta-Test:', t: 'FamilienBuch sucht neue Tester.', l: 'Jetzt mitmachen', h: base + 'familienbuch/#testen' },
+    { b: 'Beta-Test:', t: 'KassenBuch sucht neue Tester.', l: 'Jetzt mitmachen', h: base + 'kassenbuch/#testen' }
   ];
   function seg(list, hidden) {
     var s = document.createElement('div');
