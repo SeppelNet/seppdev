@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>KassenBuch – SeppDev</title>
-  <meta name="description" content="KassenBuch: Dein Kassenbuch auf dem Handy: Konten, Buchungen und Darlehen im Blick, ganz ohne Internet. Alle Daten bleiben auf deinem Gerät.">
+  <meta name="description" content="KassenBuch: KassenBuch führt Konten, Buchungen und Darlehen auf dem Android-Handy. Alle Daten bleiben auf dem Gerät.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -31,23 +31,24 @@
     <img class="app-icon" src="icon.png" width="112" height="112" alt="KassenBuch-Icon">
     <div>
       <h1>KassenBuch</h1>
-      <p class="lede">Dein Kassenbuch auf dem Handy: Konten, Buchungen und Darlehen im Blick, ganz ohne Internet. Alle Daten bleiben auf deinem Gerät.</p>
+      <p class="lede">KassenBuch führt Konten, Buchungen und Darlehen auf dem Android-Handy. Alle Daten bleiben auf dem Gerät.</p>
     </div>
   </div>
 
   <section aria-labelledby="stand-titel">
     <h2 id="stand-titel">Stand</h2>
     <p>Die App ist in Vorbereitung. Die Version steht hier, sobald die App im Play Store ist.</p>
-    <p>Android 11 oder neuer · Währung: Euro · Sprachen: Deutsch, Englisch, Russisch, Polnisch · Daten nur auf deinem Gerät</p>
+    <p>Android ab Android 11 · Währung: Euro · Sprachen: Deutsch, Englisch, Russisch, Polnisch · Daten nur auf deinem Gerät</p>
   </section>
 
   <section aria-labelledby="beschr-titel">
     <h2 id="beschr-titel">Beschreibung</h2>
-    <p>KassenBuch ist eine einfache Kassenbuch-App für Android. Du führst mehrere Konten, erfasst Einnahmen und Ausgaben, behältst Darlehen im Blick und siehst auf einen Blick, was in den nächsten Tagen ansteht. Die App arbeitet nur mit Euro und speichert alles ausschließlich auf deinem Handy.</p>
+    <p>KassenBuch ist eine Kassenbuch-App für Android. Du führst mehrere Konten, erfasst Einnahmen, Ausgaben, Einlagen, Entnahmen und Umbuchungen und behältst Darlehen im Blick. Die App arbeitet mit Euro. Sie hat keinen Internetzugriff, alle Daten bleiben auf deinem Gerät.</p>
   </section>
 
   <section aria-labelledby="funktionen-titel">
     <h2 id="funktionen-titel">Funktionen</h2>
+        <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Buchen</h3>
     <div class="feature-grid">
       <article class="feature">
         <h3>Konten</h3>
@@ -55,61 +56,87 @@
       </article>
       <article class="feature">
         <h3>Buchungen in Schritten</h3>
-        <p>Einnahme, Ausgabe, Einlage, Entnahme und Umbuchung zwischen Konten. Die Felder kommen nacheinander: erst die Art, dann Konto, Betrag, Datum und Text. Erledigte Schritte bleiben sichtbar und lassen sich antippen, um sie zu ändern.</p>
+        <p>Art, Konto, Betrag, Datum, Text, Kategorie, Empfänger, Wiederholung, Belege. Erledigte Schritte bleiben sichtbar und lassen sich antippen. Bei einer Umbuchung entfallen Kategorie und Empfänger.</p>
       </article>
       <article class="feature">
         <h3>Kategorien und Empfänger</h3>
-        <p>Du legst Kategorien und Empfänger selbst an, benennst sie um oder löschst sie. Neue lassen sich auch direkt in der Buchung anlegen.</p>
+        <p>Du legst sie selbst an, benennst sie um oder löschst sie. Neue lassen sich auch direkt in der Buchung anlegen. Beide Listen starten leer.</p>
       </article>
       <article class="feature">
-        <h3>Wiederholungen und Erinnerungen</h3>
-        <p>Regelmäßige Buchungen als Wiederholung anlegen. Auf Wunsch erinnert dich die App an fällige Buchungen per Benachrichtigung.</p>
-      </article>
-      <article class="feature">
-        <h3>Übersicht für die nächsten Tage</h3>
-        <p>Die Startseite zeigt die nächsten 14 Tage mit allen anstehenden Buchungen. Darunter lässt sich der Rest des Monats aufklappen, mit dem voraussichtlichen Stand am Monatsende.</p>
-      </article>
-      <article class="feature">
-        <h3>Filter und Suche</h3>
-        <p>Buchungen nach Konto, Kategorie und Empfänger filtern, auch kombiniert. Die Lupe durchsucht Buchungen, Konten, Darlehen, Kategorien und Empfänger.</p>
-      </article>
-      <article class="feature">
-        <h3>Kalender</h3>
-        <p>Der Kalender zeigt Einnahmen und Ausgaben als Punkte in Grün und Rot, dazu die Monatssumme. Optional liest die App deinen Handy-Kalender, um Termine anzuzeigen und zu prüfen. Sie schreibt nichts hinein.</p>
-      </article>
-      <article class="feature">
-        <h3>Darlehen</h3>
-        <p>Geliehenes Geld mit Person, Zweck und Rückzahlungen im Blick, auf Wunsch mit Zinsen und Notizen.</p>
+        <h3>Wiederholungen</h3>
+        <p>Regelmäßige Buchungen lassen sich als Wiederholung anlegen.</p>
       </article>
       <article class="feature">
         <h3>Belegfotos</h3>
         <p>Fotos an Buchungen und Darlehen hängen. Du wählst jedes Foto selbst aus.</p>
       </article>
+    </div>
+    <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Übersicht</h3>
+    <div class="feature-grid">
       <article class="feature">
-        <h3>Meine Daten und Unterschrift</h3>
-        <p>Name, Adresse, Telefon und E-Mail sowie eine Unterschrift lassen sich optional hinterlegen. Sie bleiben auf dem Handy.</p>
+        <h3>Startseite</h3>
+        <p>die nächsten 14 Tage mit den Buchungen, darunter aufklappbar der Rest des Monats mit dem voraussichtlichen Stand am Monatsende.</p>
       </article>
       <article class="feature">
-        <h3>Gesperrt und diskret</h3>
-        <p>App-Sperre mit PIN und/oder Fingerabdruck. Ein Auge oben blendet alle Beträge aus, zum Beispiel wenn jemand mitschaut.</p>
+        <h3>Liste</h3>
+        <p>alle Buchungen mit laufendem Kontostand.</p>
+      </article>
+      <article class="feature">
+        <h3>Filter</h3>
+        <p>Konto, Kategorie und Empfänger, auch kombiniert, auf Start und Liste.</p>
+      </article>
+      <article class="feature">
+        <h3>Lupe</h3>
+        <p>durchsucht Buchungen, Konten, Darlehen, Kategorien und Empfänger, auf jedem Bildschirm.</p>
+      </article>
+      <article class="feature">
+        <h3>Kalender</h3>
+        <p>Einnahmen und Ausgaben als grüne und rote Punkte, dazu die Monatssumme.</p>
+      </article>
+      <article class="feature">
+        <h3>Darlehen</h3>
+        <p>eigener Bereich mit Person, Betrag, Zweck und Rückzahlungen, optional mit Zinsen und Notizen. Der Zahler wird vermerkt.</p>
+      </article>
+      <article class="feature">
+        <h3>Auge</h3>
+        <p>blendet alle Beträge in der App aus.</p>
+      </article>
+    </div>
+    <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Sicherheit und Daten</h3>
+    <div class="feature-grid">
+      <article class="feature">
+        <h3>App-Sperre</h3>
+        <p>PIN, Fingerabdruck oder beides. Nach 5 Fehlversuchen 30 Sekunden Wartezeit.</p>
+      </article>
+      <article class="feature">
+        <h3>Meine Daten</h3>
+        <p>Name, Adresse, Telefon und E-Mail, optional mit Unterschrift. Sie bleiben auf dem Gerät.</p>
       </article>
       <article class="feature">
         <h3>Verschlüsselte Sicherung</h3>
-        <p>Sicherung in einen Ordner deiner Wahl, auf Wunsch automatisch. Sie ist mit AES-256 verschlüsselt. Den Schlüssel bilden dein Passwort und 24 Wörter, ohne beides lässt sie sich nicht öffnen.</p>
+        <p>Sicherung in einen Ordner deiner Wahl, auf Wunsch automatisch (täglich, wöchentlich oder monatlich). Verschlüsselung mit AES-256. Den Schlüssel bilden dein Passwort und 24 Wörter. Ohne beides ist die Sicherung nicht zu öffnen.</p>
       </article>
       <article class="feature">
-        <h3>Aussehen nach deinem Geschmack</h3>
-        <p>Akzentfarben, helle und dunkle Darstellung und zehn wählbare App-Symbole: fünf Farben, jeweils in zwei Gestaltungen.</p>
-      </article>
-      <article class="feature">
-        <h3>Vier Sprachen</h3>
-        <p>Deutsch, Englisch, Russisch und Polnisch. Mit Hilfe in der App, einer Einführung beim ersten Start und einem Testmodus zum Ausprobieren mit Beispieldaten.</p>
-      </article>
-      <article class="feature">
-        <h3>Ohne Internet</h3>
-        <p>Die App hat keinen Internetzugriff, keine Werbung, keine Nutzerkonten und kein Tracking. Berechtigungen, alle optional: Kalender lesen, Fingerabdruck, Benachrichtigungen.</p>
+        <h3>Zurücksetzen</h3>
+        <p>nur mit vorheriger Sicherung möglich.</p>
       </article>
     </div>
+    <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Aussehen und Hilfe</h3>
+    <div class="feature-grid">
+      <article class="feature">
+        <h3>App-Icons</h3>
+        <p>zehn Icons (fünf Farben in zwei Arten), auswählbar unter Einstellungen → App-Einstellungen → Aussehen.</p>
+      </article>
+      <article class="feature">
+        <h3>Sprachen</h3>
+        <p>Deutsch, Englisch, Russisch, Polnisch.</p>
+      </article>
+      <article class="feature">
+        <h3>Hilfe</h3>
+        <p>Fragen und Antworten in allen vier Sprachen, Einführung beim ersten Start, Testdaten zum Ausprobieren.</p>
+      </article>
+    </div>
+
   </section>
 
   <section aria-labelledby="bilder-titel">
@@ -124,7 +151,22 @@
 
   <section aria-labelledby="daten-titel">
     <h2 id="daten-titel">Datenschutz</h2>
-    <p>Alle Daten bleiben auf deinem Handy. Die vollständige Datenschutzerklärung findest du <a href="datenschutz.html">hier</a>.</p>
+    <p>Es werden nur die Daten gespeichert, die du selbst eingibst: Konten, Buchungen, Darlehen, Kategorien, Empfänger, Belegfotos, Meine Daten und Einstellungen. Die Daten verlassen das Gerät nur, wenn du eine Sicherung in einen Ordner deiner Wahl kopierst.</p>
+    <p>Die vollständige Datenschutzerklärung findest du <a href="datenschutz.html">hier</a>.</p>
+    <h3>Optionale Funktionen und externe Dienste</h3>
+    <ul>
+      <li><strong>Kalender-Prüfung:</strong> nur wenn eingeschaltet. Die App liest den Handy-Kalender und schreibt nichts hinein.</li>
+      <li><strong>Erinnerungen:</strong> nur wenn eingeschaltet. Erzeugt die App lokal auf dem Gerät.</li>
+      <li><strong>Externe Dienste:</strong> keine. Die App hat keinen Internetzugriff.</li>
+      <li><strong>Zugangscode:</strong> nicht nötig.</li>
+    </ul>
+    <h3>Berechtigungen</h3>
+    <ul>
+      <li><strong>Kalender lesen</strong> (`READ_CALENDAR`): optional. Für die Anzeige und Prüfung von Terminen.</li>
+      <li><strong>Fingerabdruck</strong> (`USE_BIOMETRIC`): optional. Für die App-Sperre. Die Prüfung macht Android, die App erhält keine biometrischen Daten.</li>
+      <li><strong>Benachrichtigungen</strong> (`POST_NOTIFICATIONS`): optional. Für Erinnerungen an fällige Buchungen.</li>
+      <li>Fotos für Belege nutzt die App über die Auswahl von Android. Dafür braucht sie keine eigene Berechtigung.</li>
+    </ul>
   </section>
 
   <section id="kontakt" aria-labelledby="kontakt-titel">
