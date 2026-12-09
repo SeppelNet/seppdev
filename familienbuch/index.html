@@ -37,8 +37,51 @@
 
   <section aria-labelledby="stand-titel">
     <h2 id="stand-titel">Stand</h2>
-    <p>Die App ist in Vorbereitung. Die Version steht hier, sobald die App im Play Store ist.</p>
+    <p>Aktuelle Version: <strong>V26.12.7</strong></p>
+    <p>Die App ist im Play Store verfügbar.</p>
     <p>Android · Sprachen: Deutsch, Englisch, Russisch, Polnisch · Daten nur auf deinem Gerät</p>
+    <p><a href="https://play.google.com/store/apps/details?id=de.familienbuch.app">Im Play Store ansehen</a></p>
+  </section>
+
+  <section aria-labelledby="verlauf-titel">
+    <h2 id="verlauf-titel">Versionsverlauf</h2>
+    <p><strong>V26.12.7</strong> (07.12.2026)</p>
+    <ul>
+      <li>Geburtstage aus Google-Kontakten im Kalender und im Wochenplaner</li>
+      <li>Ausblenden doppelter Geburtstags-Termine aus dem Handy-Kalender</li>
+      <li>Zehn wählbare App-Icons</li>
+      <li>Icon-Wahl in der Datensicherung</li>
+    </ul>
+  </section>
+
+  <section id="testen" aria-labelledby="testen-titel">
+    <h2 id="testen-titel">Beta-Tester gesucht</h2>
+    <p class="section-lede">Wer mitmacht, hilft, Fehler zu finden. Die Teilnahme ist kostenlos.</p>
+    <div id="testers" class="tester-count" hidden>
+      <p class="tester-line"><strong id="testers-num"></strong> <span id="testers-text"></span></p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" aria-label="Aktive Tester"><span id="testers-fill"></span></div>
+      <p class="tester-stand" id="testers-stand"></p>
+    </div>
+    <ol class="steps">
+      <li>
+        <div>
+          <h3>Der Tester-Gruppe beitreten</h3>
+          <p>Der Link zur Tester-Gruppe folgt hier.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Die App im Play Store installieren</h3>
+          <p>Nach der Anmeldung über <a href="https://play.google.com/store/apps/details?id=de.familienbuch.app">diesen Link im Play Store</a> installieren.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>Ausprobieren und Rückmeldung geben</h3>
+          <p>Fehler, Ideen und Wünsche bitte an <a href="mailto:info@seppdev.de">info@seppdev.de</a> schicken.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
   <section aria-labelledby="beschr-titel">
@@ -48,7 +91,7 @@
 
   <section aria-labelledby="funktionen-titel">
     <h2 id="funktionen-titel">Funktionen</h2>
-    <div class="feature-grid">
+        <div class="feature-grid">
       <article class="feature">
         <h3>Kalender</h3>
         <p>Monatsansicht mit Terminen, To-dos, Essen und Anlässen. Feiertage und Monatssummen. Termine aus dem Handy-Kalender erscheinen nur lesend, Geburtstage aus den Kontakten mit Kuchen-Symbol, Foto und Alter.</p>
@@ -78,16 +121,12 @@
         <p>Die App hat keine Internetberechtigung, keine Werbung und kein Tracking. Die Berechtigungen dienen nur den genannten Funktionen: Kontakte lesen (Geburtstage), Kalender lesen, Benachrichtigungen und Biometrie für die App-Sperre.</p>
       </article>
     </div>
+
   </section>
 
   <section aria-labelledby="bilder-titel">
     <h2 id="bilder-titel">Bilder</h2>
-    <p>Bisher nur das App-Icon. Screenshots folgen mit der Veröffentlichung im Play Store.</p>
-  </section>
-
-  <section aria-labelledby="verlauf-titel">
-    <h2 id="verlauf-titel">Versionsverlauf</h2>
-    <p>Der Versionsverlauf beginnt mit der Veröffentlichung im Play Store.</p>
+    <p>Bisher nur das App-Icon. Screenshots folgen.</p>
   </section>
 
   <section aria-labelledby="daten-titel">
@@ -109,5 +148,30 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var box = document.getElementById('testers');
+  if (!box || !window.fetch) return;
+  fetch('testers.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+    var a = d.aktiv, z = d.ziel;
+    if (typeof a !== 'number' || a < 0) return;
+    document.getElementById('testers-num').textContent = a;
+    var done = typeof z === 'number' && z > 0 && a >= z;
+    document.getElementById('testers-text').textContent = !z ? (a === 1 ? 'aktiver Tester' : 'aktive Tester')
+      : done ? 'aktive Tester. Das Ziel von ' + z + ' ist erreicht, danke! Weitere sind willkommen.'
+      : 'von ' + z + ' Testern aktiv';
+    var bar = box.querySelector('.bar');
+    if (z > 0) {
+      bar.setAttribute('aria-valuenow', Math.min(a, z)); bar.setAttribute('aria-valuemax', z);
+      document.getElementById('testers-fill').style.width = Math.min(100, Math.round(a / z * 100)) + '%';
+    } else { bar.hidden = true; }
+    if (d.stand) {
+      var dt = new Date(d.stand);
+      document.getElementById('testers-stand').textContent = 'Stand: ' + (isNaN(dt) ? d.stand : dt.toLocaleDateString('de-DE'));
+    }
+    box.hidden = false;
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
