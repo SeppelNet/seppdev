@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Einsatzbuch – Aufträge &amp; Abrechnung – Beta-Test – SeppDev</title>
-  <meta name="description" content="Einsatzbuch: Arbeitszeit, Fahrtstrecke, Aufträge und Auswertungen auf dem Android-Handy. Jetzt im Beta-Test.">
+  <title>AuftragsBuch – SeppDev</title>
+  <meta name="description" content="AuftragsBuch: Aufträge, Arbeitszeit, Fahrtstrecke und Abrechnung auf deinem Handy. Für geschäftliche Einsätze und private Aufträge, ohne Papierkram.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,17 +13,13 @@
 </head>
 <body>
 
-<div class="beta-bar">
-  <div class="wrap">
-    <span><strong>Beta-Test:</strong> Einsatzbuch – Aufträge &amp; Abrechnung ist noch in der Testphase.</span>
-    <a href="#testen">Als Tester mitmachen</a>
-  </div>
-</div>
-
 <header class="wrap site-head">
   <a class="brand" href="../">SeppDev</a>
   <nav class="site-nav" aria-label="Hauptmenü">
-    <a href="versionen.html">Versionen</a>
+    <a href="../einsatzbuch/" aria-current="page">AuftragsBuch</a>
+    <a href="../streckenbuch/">StreckenBuch</a>
+    <a href="../familienbuch/">FamilienBuch</a>
+    <a href="../kassenbuch/">KassenBuch</a>
     <a href="../#kontakt">Kontakt</a>
     <a href="../einstellungen.html">Einstellungen</a>
   </nav>
@@ -32,88 +28,124 @@
 <main class="wrap">
 
   <div class="app-head">
-    <img class="app-icon" src="icon.png" width="112" height="112" alt="Einsatzbuch-Icon">
+    <img class="app-icon" src="icon.png" width="112" height="112" alt="AuftragsBuch-Icon">
     <div>
-      <h1>Einsatzbuch – Aufträge &amp; Abrechnung</h1>
-      <p class="lede">Arbeitszeit, Fahrtstrecke und Aufträge erfassen. Ohne Papierkram, auf deinem Handy.</p>
+      <h1>AuftragsBuch</h1>
+      <p class="lede">Aufträge, Arbeitszeit, Fahrtstrecke und Abrechnung auf deinem Handy. Für geschäftliche Einsätze und private Aufträge, ohne Papierkram.</p>
     </div>
   </div>
 
-  <section id="testen" aria-labelledby="testen-titel">
-    <h2 id="testen-titel">Beta-Tester gesucht</h2>
-    <p class="section-lede">Die App ist im Beta-Test. Wer mitmacht, hilft, Fehler vor dem Start im Play Store zu finden. Die Teilnahme ist kostenlos.</p>
-    <div id="testers" class="tester-count" hidden>
-      <p class="tester-line"><strong id="testers-num"></strong> <span id="testers-text"></span></p>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" aria-label="Aktive Tester"><span id="testers-fill"></span></div>
-      <p class="tester-stand" id="testers-stand"></p>
-    </div>
-    <ol class="steps">
-      <li>
-        <div>
-          <h3>Der Tester-Gruppe beitreten</h3>
-          <p>Über die Google-Gruppe <a href="https://groups.google.com/g/einsatzbuch-tester">einsatzbuch-tester</a> anmelden. Dafür brauchst du ein Google-Konto.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Die App im Play Store installieren</h3>
-          <p>Nach der Anmeldung über <a href="https://play.google.com/store/apps/details?id=de.einsatzbuch.app">diesen Link im Play Store</a> installieren.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Ausprobieren und Rückmeldung geben</h3>
-          <p>Fehler, Ideen und Wünsche bitte an <a href="mailto:info@seppdev.de">info@seppdev.de</a> schicken.</p>
-        </div>
-      </li>
-    </ol>
+  <section aria-labelledby="stand-titel">
+    <h2 id="stand-titel">Stand</h2>
+    <p>Die App ist in Vorbereitung. Die Version steht hier, sobald die App im Play Store ist.</p>
+    <p>Android 11 oder neuer · Sprachen: Deutsch, Englisch, Russisch, Polnisch · Daten nur auf deinem Gerät</p>
+  </section>
+
+  <section aria-labelledby="beschr-titel">
+    <h2 id="beschr-titel">Beschreibung</h2>
+    <p>AuftragsBuch erfasst, was du arbeitest, wohin du fährst und was du dafür bekommst. Im Bereich Geschäftlich führst du Einsätze für deine Auftraggeber mit Stunden, Kilometern und Zuschlägen. Im Bereich Privat verwaltest du eigene Aufträge wie Reparaturen, 3D-Druck oder Gestaltung, von der Anfrage bis zur Bezahlung. Alle Daten bleiben auf deinem Handy. Früher hieß die App „Einsatzbuch“.</p>
   </section>
 
   <section aria-labelledby="funktionen-titel">
-    <h2 id="funktionen-titel">Was die App kann</h2>
+    <h2 id="funktionen-titel">Funktionen</h2>
     <div class="feature-grid">
       <article class="feature">
+        <h3>Zwei Bereiche: Geschäftlich und Privat</h3>
+        <p>Geschäftliche Einsätze und private Aufträge laufen getrennt, mit eigenen Daten. Umschalten geht über das Menü. Beim Start wählst du den Bereich oder lässt die App immer gleich öffnen.</p>
+      </article>
+      <article class="feature">
         <h3>Aufträge mit Arbeitstagen</h3>
-        <p>Jeder Tag bekommt Beginn, Ende, Pause und Kilometer. Auch mehrtägige Aufträge, bei denen sich die Zeiten täglich ändern, sind möglich.</p>
+        <p>Jeder Tag bekommt Beginn, Ende, Pause und Kilometer. Auch mehrtägige Aufträge und Serien-Termine sind möglich. Ein schneller Termin braucht nur Datum, Uhrzeit und Stichwort, den Rest ergänzt du später.</p>
+      </article>
+      <article class="feature">
+        <h3>Vergütung je Auftraggeber</h3>
+        <p>Stundenlohn, Festbetrag oder Pauschale pro Auftrag, dazu Euro je Kilometer oder Fahrtpauschale. Nacht-, Sonntags- und Feiertagszuschläge in Prozent. Vorschuss und Abzug hängen am Auftrag.</p>
       </article>
       <article class="feature">
         <h3>Fahrtstrecke</h3>
         <p>Die Strecke lässt sich von Hand eintragen oder automatisch berechnen. Die Berechnung nutzt einen eigenen, kostenlosen Schlüssel.</p>
       </article>
       <article class="feature">
-        <h3>Vergütung je Auftraggeber</h3>
-        <p>Stundenlohn oder Festgehalt, dazu Euro je Kilometer oder eine Fahrtpauschale pro Tag. Jeder Auftraggeber hat eigene Sätze.</p>
+        <h3>Privat: Auftragsarten und Personen</h3>
+        <p>Arten in Gruppen wie Handwerk, Fahrrad/Auto, Technik, Druck, Gestaltung, Text und Beratung, jede einzeln schaltbar. Eine Personen-Seite zeigt Kontakt, Aufträge und was bezahlt oder offen ist.</p>
       </article>
       <article class="feature">
-        <h3>Zuschläge</h3>
-        <p>Nacht-, Sonntags- und Feiertagszuschläge in Prozent. Sie werden am Tag vorgeschlagen, wenn beim Auftraggeber aktiviert.</p>
+        <h3>Privat: ein klarer Status</h3>
+        <p>Angefragt, In Arbeit, Fertig, Geliefert, Bezahlt. Ein Angebot wird per Tipp zum Auftrag, mit Anzahlung. Angebot und Rechnung gibt es als PDF.</p>
+      </article>
+      <article class="feature">
+        <h3>3D-Druck mit Bambu-Import</h3>
+        <p>Druckzeit und Filament werden aus Bambu-Studio-Dateien gelesen, je Platte und als Summe. Platten lassen sich einzeln abhaken. Materialkosten, Preis und Gewinn stehen direkt im Auftrag.</p>
+      </article>
+      <article class="feature">
+        <h3>Material, Fotos und Dateien</h3>
+        <p>Material mit Herkunft (vom Kunden, mitgebracht, besorgt). Fotos vorher und nachher, ein Fortschritts-Tagebuch, Dateien bis 50 MB und Links am Auftrag.</p>
+      </article>
+      <article class="feature">
+        <h3>Erinnerungen</h3>
+        <p>Erinnerung vor Terminen, auf Wunsch am Vortag. Private Termine ohne Vergütung erinnern automatisch am Vortag. Nach 14 Tagen ohne Zahlung meldet sich die App.</p>
+      </article>
+      <article class="feature">
+        <h3>Kalender</h3>
+        <p>Eigener Kalender mit allen Aufträgen. Auf Wunsch gleicht die App Termine mit dem Handy-Kalender ab.</p>
       </article>
       <article class="feature">
         <h3>Auswertungen als PDF oder CSV</h3>
         <p>Eine Fassung für den Auftraggeber ohne Beträge, eine für deine eigenen Unterlagen. Abrechnung je Auftrag oder Monat, mit frei wählbarem Zeitraum.</p>
       </article>
       <article class="feature">
-        <h3>Vorschuss und Abzug</h3>
-        <p>Beträge, die vom Ergebnis abgezogen werden, hängen am Auftrag und erscheinen im Nachweis.</p>
-      </article>
-      <article class="feature">
-        <h3>Archiv und Datensicherung</h3>
-        <p>Abgerechnete Aufträge wandern nach zwei Monaten ins Archiv. Die Datensicherung enthält alle Daten, auch die Kasse.</p>
-      </article>
-      <article class="feature">
         <h3>Kasse nur für dich</h3>
         <p>Trinkgeld und Einnahmen notierst du pro Arbeitstag. Diese Werte erscheinen nie in den Auswertungen.</p>
       </article>
-          <article class="feature">
+      <article class="feature">
+        <h3>Prüfungen</h3>
+        <p>Die App findet fehlende Angaben, Überschneidungen und offene Tage. Sie zeigt nur an und ändert nie selbst etwas.</p>
+      </article>
+      <article class="feature">
+        <h3>Easy-Modus</h3>
+        <p>Ein Schalter blendet alles Zusätzliche aus. Übrig bleiben Aufträge, Bezahlung, PDF und Sicherung.</p>
+      </article>
+      <article class="feature">
+        <h3>Verschlüsselte Sicherung</h3>
+        <p>Eine Datei für beide Bereiche, auf Wunsch automatisch in einen Ordner deiner Wahl. Verschlüsselt mit AES-256, Schlüssel aus Passwort und 24 Wörtern. Archiv für abgerechnete Aufträge.</p>
+      </article>
+      <article class="feature">
+        <h3>Gesperrt und diskret</h3>
+        <p>App-Sperre mit PIN und/oder Fingerabdruck, einzelne Bereiche getrennt schützbar. Ein Auge oben blendet alle Beträge aus.</p>
+      </article>
+      <article class="feature">
+        <h3>Aussehen nach deinem Geschmack</h3>
+        <p>Akzentfarben, helle und dunkle Darstellung und zehn wählbare App-Icons: fünf Farben, jeweils normal oder als Objekt.</p>
+      </article>
+      <article class="feature">
+        <h3>Vier Sprachen</h3>
+        <p>Deutsch, Englisch, Russisch und Polnisch. Mit Hilfe in der App, einer Einführung beim ersten Start und einem Testmodus mit Beispieldaten.</p>
+      </article>
+      <article class="feature">
         <h3>Zusammenspiel mit StreckenBuch (geplant)</h3>
-        <p>In Version 2.0 sollen Einsatzbuch und StreckenBuch optional Informationen und Funktionen austauschen können. Daten werden nur auf deinen Wunsch geteilt.</p>
+        <p>AuftragsBuch und StreckenBuch sollen optional Informationen und Funktionen austauschen können. Daten werden nur auf deinen Wunsch geteilt.</p>
       </article>
     </div>
   </section>
 
+  <section aria-labelledby="bilder-titel">
+    <h2 id="bilder-titel">Bilder</h2>
+    <p>Bisher nur das App-Icon. Screenshots folgen mit der Veröffentlichung im Play Store.</p>
+  </section>
+
+  <section aria-labelledby="verlauf-titel">
+    <h2 id="verlauf-titel">Versionsverlauf</h2>
+    <p>Der Versionsverlauf steht <a href="versionen.html">hier</a>.</p>
+  </section>
+
   <section aria-labelledby="daten-titel">
     <h2 id="daten-titel">Datenschutz</h2>
-    <p>Die App speichert deine Daten auf deinem Handy. Die Datenschutzerklärung findest du <a href="../datenschutz.html">hier</a>.</p>
+    <p>Alle Daten bleiben auf deinem Handy. Die vollständige Datenschutzerklärung findest du <a href="https://seppelnet.github.io/einsatzbuch-datenschutz/">hier</a>.</p>
+  </section>
+
+  <section id="kontakt" aria-labelledby="kontakt-titel">
+    <h2 id="kontakt-titel">Kontakt</h2>
+    <p>Fragen oder Wünsche: <a href="mailto:info@seppdev.de">info@seppdev.de</a></p>
   </section>
 
 </main>
@@ -125,31 +157,5 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var box = document.getElementById('testers');
-  if (!box || !window.fetch) return;
-  fetch('../testers.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    var a = d.aktiv, z = d.ziel;
-    if (typeof a !== 'number' || a < 0) return;
-    document.getElementById('testers-num').textContent = a;
-    var done = typeof z === 'number' && z > 0 && a >= z;
-    document.getElementById('testers-text').textContent = !z ? (a === 1 ? 'aktiver Tester' : 'aktive Tester')
-      : done ? 'aktive Tester. Das Ziel von ' + z + ' ist erreicht, danke! Weitere sind willkommen.'
-      : 'von ' + z + ' Testern aktiv';
-    var bar = box.querySelector('.bar');
-    if (z > 0) {
-      bar.setAttribute('aria-valuenow', Math.min(a, z)); bar.setAttribute('aria-valuemax', z);
-      document.getElementById('testers-fill').style.width = Math.min(100, Math.round(a / z * 100)) + '%';
-    } else { bar.hidden = true; }
-    if (d.stand) {
-      var dt = new Date(d.stand);
-      document.getElementById('testers-stand').textContent = 'Stand: ' + (isNaN(dt) ? d.stand : dt.toLocaleDateString('de-DE'));
-    }
-    box.hidden = false;
-  }).catch(function () {});
-})();
-</script>
-<script src="../ticker.js?v=3"></script>
 </body>
 </html>

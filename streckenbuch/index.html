@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>StreckenBuch – Beta-Test – SeppDev</title>
-  <meta name="description" content="StreckenBuch: Fahrtenbuch-App für Android, optional mit Tankpreisen. In Arbeit, Tester gesucht.">
+  <title>StreckenBuch – SeppDev</title>
+  <meta name="description" content="StreckenBuch: Fahrtenbuch für dein Handy: Fahrten aufzeichnen, Tempolimit sehen und auf Wunsch günstige Tankstellen finden.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,18 +13,13 @@
 </head>
 <body>
 
-<div class="beta-bar">
-  <div class="wrap">
-    <span><strong>In Arbeit:</strong> StreckenBuch ist noch in Entwicklung.</span>
-    <a href="#testen">Als Tester vormerken</a>
-  </div>
-</div>
-
 <header class="wrap site-head">
   <a class="brand" href="../">SeppDev</a>
   <nav class="site-nav" aria-label="Hauptmenü">
-    <a href="versionen.html">Versionen</a>
-    <a href="../einsatzbuch/">Einsatzbuch</a>
+    <a href="../einsatzbuch/">AuftragsBuch</a>
+    <a href="../streckenbuch/" aria-current="page">StreckenBuch</a>
+    <a href="../familienbuch/">FamilienBuch</a>
+    <a href="../kassenbuch/">KassenBuch</a>
     <a href="../#kontakt">Kontakt</a>
     <a href="../einstellungen.html">Einstellungen</a>
   </nav>
@@ -36,65 +31,85 @@
     <img class="app-icon" src="icon.png" width="112" height="112" alt="StreckenBuch-Icon">
     <div>
       <h1>StreckenBuch</h1>
-      <p class="lede">Ein Fahrtenbuch für dein Handy, auf Wunsch mit aktuellen Tankpreisen.</p>
+      <p class="lede">Fahrtenbuch für dein Handy: Fahrten aufzeichnen, Tempolimit sehen und auf Wunsch günstige Tankstellen finden.</p>
     </div>
   </div>
 
-  <section id="testen" aria-labelledby="testen-titel">
-    <h2 id="testen-titel">Tester gesucht</h2>
-    <p class="section-lede">StreckenBuch ist in Arbeit (Version 0.1). Wer beim Test mitmacht, hilft, Fehler vor dem Start zu finden. Die Teilnahme ist kostenlos.</p>
-    <div id="testers" class="tester-count" hidden>
-      <p class="tester-line"><strong id="testers-num"></strong> <span id="testers-text"></span></p>
-      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0" aria-label="Aktive Tester"><span id="testers-fill"></span></div>
-      <p class="tester-stand" id="testers-stand"></p>
-    </div>
-    <ol class="steps">
-      <li>
-        <div>
-          <h3>Tester-Gruppe und Play Store</h3>
-          <p>Der Beta-Test startet in Kürze. Den Link zur Tester-Gruppe und zum Play Store gibt es dann hier.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Jetzt vormerken</h3>
-          <p>Wer von Anfang an dabei sein will, schreibt kurz an <a href="mailto:info@seppdev.de">info@seppdev.de</a>.</p>
-        </div>
-      </li>
-      <li>
-        <div>
-          <h3>Ausprobieren und Rückmeldung geben</h3>
-          <p>Fehler, Ideen und Wünsche bitte ebenfalls an <a href="mailto:info@seppdev.de">info@seppdev.de</a> schicken.</p>
-        </div>
-      </li>
-    </ol>
+  <section aria-labelledby="stand-titel">
+    <h2 id="stand-titel">Stand</h2>
+    <p>Die App ist in Vorbereitung. Die Version steht hier, sobald die App im Play Store ist.</p>
+    <p>Android · Daten nur auf deinem Gerät</p>
+  </section>
+
+  <section aria-labelledby="beschr-titel">
+    <h2 id="beschr-titel">Beschreibung</h2>
+    <p>StreckenBuch ist ein Fahrtenbuch für Android. Es zeichnet Fahrten auf, zeigt beim Fahren Geschwindigkeit und Tempolimit an und kann Tankstellen mit aktuellen Preisen anzeigen.</p>
   </section>
 
   <section aria-labelledby="funktionen-titel">
-    <h2 id="funktionen-titel">Was die App kann</h2>
+    <h2 id="funktionen-titel">Funktionen</h2>
     <div class="feature-grid">
       <article class="feature">
-        <h3>Fahrtenbuch</h3>
-        <p>Deine Fahrten halten StreckenBuch auf dem Handy fest, damit du sie später nachschlagen kannst.</p>
+        <h3>Fahrt aufzeichnen</h3>
+        <p>Tacho mit Geschwindigkeit und Markierungen bei 30, 50 und 120 km/h. Dazu Stopps, Fahrzeit, Höchst- und Durchschnittsgeschwindigkeit, Startzeit, aktuelle Straße, Kilometer und Pausenzeit. Start, Pause, Fortsetzen und Stopp über feste Knöpfe unten.</p>
       </article>
       <article class="feature">
-        <h3>Tankpreise (optional)</h3>
-        <p>Auf Wunsch zeigt die App aktuelle Spritpreise an. Dafür beantragt jeder Nutzer seinen eigenen, kostenlosen Zugang bei Tankerkönig und trägt ihn in der App ein.</p>
+        <h3>Tempolimit-Schild</h3>
+        <p>Das Schild kommt aus OpenStreetMap-Daten, mit Quellenhinweis. Bei zu hoher Geschwindigkeit blinkt ein rotes Warndreieck achtmal, danach ist 60 Sekunden Ruhe. Die Warnung lässt sich ausschalten.</p>
       </article>
       <article class="feature">
-        <h3>Weitere Funktionen folgen</h3>
-        <p>Die App ist in Arbeit. Neue Funktionen erscheinen hier und im Versionsverlauf.</p>
+        <h3>Pausen mit Grund</h3>
+        <p>Pause mit Grund (z. B. Tanken, Einkaufen, Kurz parken, Pause, Kunde, Stau, Sonstiges) oder ohne Grund. Schalter für Bildschirm anlassen, Warnung und Tanken.</p>
       </article>
-          <article class="feature">
-        <h3>Zusammenspiel mit Einsatzbuch (geplant)</h3>
-        <p>In Version 1.0 sollen StreckenBuch und Einsatzbuch optional Informationen und Funktionen austauschen können. Daten werden nur auf deinen Wunsch geteilt.</p>
+      <article class="feature">
+        <h3>Tankstellen unterwegs (optional)</h3>
+        <p>Zeigt die drei günstigsten Tankstellen im Umkreis von 5 km, die günstigste grün, die nächste blau. Antippen startet die Navigation (Google Maps, Waze oder Auswahl). Aktualisiert sich nach 3 km oder 10 Minuten. Dafür trägt jeder Nutzer seinen eigenen, kostenlosen Zugang von Tankerkönig ein.</p>
+      </article>
+      <article class="feature">
+        <h3>Tankbuch</h3>
+        <p>Tankstellen mit Preisen in der Nähe, Favoriten oben mit „★ Favorit“. Geschlossene Tankstellen sind rot als „Geschlossen“ markiert. Den Tankerkönig-Zugang kannst du direkt aus der App beantragen.</p>
+      </article>
+      <article class="feature">
+        <h3>Tempolimit und Schilder</h3>
+        <p>Straßen und Tempolimits werden 30 Tage gespeichert und sind auch offline nutzbar. Eine Liste zeigt gespeicherte Schilder, jeder Eintrag lässt sich löschen. Mit „Schild falsch?“ meldest du Fehler.</p>
+      </article>
+      <article class="feature">
+        <h3>Kosten pro Kilometer</h3>
+        <p>Die App rechnet aus, was dich jeder gefahrene Kilometer kostet.</p>
+      </article>
+      <article class="feature">
+        <h3>Datensicherung</h3>
+        <p>Deine Daten lassen sich sichern und wiederherstellen.</p>
+      </article>
+      <article class="feature">
+        <h3>Aussehen und Hilfe</h3>
+        <p>Zehn wählbare App-Icons. Die Hilfe in der App erklärt die Funktionen.</p>
+      </article>
+      <article class="feature">
+        <h3>Zusammenspiel mit AuftragsBuch (geplant)</h3>
+        <p>StreckenBuch und AuftragsBuch sollen optional Informationen und Funktionen austauschen können, etwa Fahrten aus AuftragsBuch starten und die Ergebnisse zurückgeben. Daten werden nur auf deinen Wunsch geteilt.</p>
       </article>
     </div>
+  </section>
+
+  <section aria-labelledby="bilder-titel">
+    <h2 id="bilder-titel">Bilder</h2>
+    <p>Bisher nur das App-Icon. Screenshots folgen mit der Veröffentlichung im Play Store.</p>
+  </section>
+
+  <section aria-labelledby="verlauf-titel">
+    <h2 id="verlauf-titel">Versionsverlauf</h2>
+    <p>Der Versionsverlauf beginnt mit der Veröffentlichung im Play Store.</p>
   </section>
 
   <section aria-labelledby="daten-titel">
     <h2 id="daten-titel">Datenschutz</h2>
-    <p>Die Daten bleiben auf deinem Handy. Die vollständige Datenschutzerklärung findest du <a href="datenschutz.html">hier</a>.</p>
+    <p>Deine Daten bleiben auf deinem Handy. Die vollständige Datenschutzerklärung findest du <a href="datenschutz.html">hier</a>.</p>
+  </section>
+
+  <section id="kontakt" aria-labelledby="kontakt-titel">
+    <h2 id="kontakt-titel">Kontakt</h2>
+    <p>Fragen oder Wünsche: <a href="mailto:info@seppdev.de">info@seppdev.de</a></p>
   </section>
 
 </main>
@@ -106,31 +121,5 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var box = document.getElementById('testers');
-  if (!box || !window.fetch) return;
-  fetch('testers.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
-    var a = d.aktiv, z = d.ziel;
-    if (typeof a !== 'number' || a < 0) return;
-    document.getElementById('testers-num').textContent = a;
-    var done = typeof z === 'number' && z > 0 && a >= z;
-    document.getElementById('testers-text').textContent = !z ? (a === 1 ? 'aktiver Tester' : 'aktive Tester')
-      : done ? 'aktive Tester. Das Ziel von ' + z + ' ist erreicht, danke! Weitere sind willkommen.'
-      : 'von ' + z + ' Testern aktiv';
-    var bar = box.querySelector('.bar');
-    if (z > 0) {
-      bar.setAttribute('aria-valuenow', Math.min(a, z)); bar.setAttribute('aria-valuemax', z);
-      document.getElementById('testers-fill').style.width = Math.min(100, Math.round(a / z * 100)) + '%';
-    } else { bar.hidden = true; }
-    if (d.stand) {
-      var dt = new Date(d.stand);
-      document.getElementById('testers-stand').textContent = 'Stand: ' + (isNaN(dt) ? d.stand : dt.toLocaleDateString('de-DE'));
-    }
-    box.hidden = false;
-  }).catch(function () {});
-})();
-</script>
-<script src="../ticker.js?v=3"></script>
 </body>
 </html>

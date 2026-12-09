@@ -5,8 +5,10 @@
   var me = document.currentScript;
   var base = me && me.getAttribute('src') ? me.getAttribute('src').replace(/ticker\.js.*$/, '') : '';
   var items = [
-    { b: 'Beta-Test:', t: 'Einsatzbuch – Aufträge & Abrechnung sucht neue Tester.', l: 'Jetzt mitmachen', h: base + 'einsatzbuch/#testen' },
-    { b: 'In Arbeit:', t: 'StreckenBuch, das Fahrtenbuch mit optionalen Tankpreisen, ist in Entwicklung.', l: 'Mehr erfahren', h: base + 'streckenbuch/' }
+    { b: 'In Vorbereitung:', t: 'AuftragsBuch – Aufträge, Arbeitszeit, Fahrtstrecke und Abrechnung.', l: 'Mehr erfahren', h: base + 'einsatzbuch/' },
+    { b: 'In Vorbereitung:', t: 'StreckenBuch – Fahrtenbuch mit Tempolimit und Tankpreisen.', l: 'Mehr erfahren', h: base + 'streckenbuch/' },
+    { b: 'In Vorbereitung:', t: 'FamilienBuch – Familienkalender, Planer und Ausgaben.', l: 'Mehr erfahren', h: base + 'familienbuch/' },
+    { b: 'In Vorbereitung:', t: 'KassenBuch – Konten, Buchungen und Darlehen.', l: 'Mehr erfahren', h: base + 'kassenbuch/' }
   ];
   function seg(list, hidden) {
     var s = document.createElement('div');

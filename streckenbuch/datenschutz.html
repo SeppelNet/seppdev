@@ -16,16 +16,18 @@
 <header class="wrap site-head">
   <a class="brand" href="../">SeppDev</a>
   <nav class="site-nav" aria-label="Hauptmenü">
-    <a href="./">StreckenBuch</a>
-    <a href="versionen.html">Versionen</a>
-    <a href="../einsatzbuch/">Einsatzbuch</a>
+    <a href="../einsatzbuch/">AuftragsBuch</a>
+    <a href="../streckenbuch/">StreckenBuch</a>
+    <a href="../familienbuch/">FamilienBuch</a>
+    <a href="../kassenbuch/">KassenBuch</a>
     <a href="../#kontakt">Kontakt</a>
+    <a href="../einstellungen.html">Einstellungen</a>
   </nav>
 </header>
 
 <main class="wrap legal">
   <h1>Datenschutzerklärung StreckenBuch</h1>
-  <p>Stand: 29.11.2026. Gilt für die Android-App „StreckenBuch“ ab Version 0.3. Punkte, die erst mit Version 0.4 dazukommen, sind gekennzeichnet.</p>
+  <p>Stand: 09.12.2026. Gilt für die Android-App „StreckenBuch“ ab Version 0.3. Punkte, die erst mit Version 0.4 dazukommen, sind gekennzeichnet.</p>
 
   <h2>1. Verantwortlicher</h2>
   <address>
@@ -40,7 +42,7 @@
   <ul>
     <li>Deine Daten bleiben auf deinem Handy. Es gibt kein Benutzerkonto und keinen Server von SeppDev, der deine Daten empfängt.</li>
     <li>Die App enthält keine Werbung, kein Tracking und keine Analyse-Werkzeuge.</li>
-    <li>Ins Internet geht die App nur, wenn du eine Funktion nutzt, die das braucht: Adresssuche und Streckenberechnung (openrouteservice) und Tankpreise (Tankerkönig). Beides ist freiwillig und nur mit deinem eigenen Zugangscode aktiv.</li>
+    <li>Ins Internet geht die App nur, wenn du eine Funktion nutzt, die das braucht: Adresssuche und Streckenberechnung (openrouteservice), Tankpreise (Tankerkönig) und die Tempolimit-Anzeige (OpenStreetMap). Alles ist freiwillig. openrouteservice und Tankerkönig sind nur mit deinem eigenen Zugangscode aktiv, die Tempolimit-Anzeige nur, wenn du sie einschaltest.</li>
     <li>Die App ist kostenlos.</li>
   </ul>
 
@@ -75,6 +77,14 @@
   </ul>
 
   <h2>5. Externe Dienste</h2>
+
+  <h3>Tempolimit-Anzeige (optional)</h3>
+  <p>Wenn du in den Einstellungen „Tempolimit anzeigen“ einschaltest, sendet StreckenBuch während einer laufenden Fahrt in regelmäßigen Abständen deine ungefähre Position (Breiten- und Längengrad) an öffentliche Overpass-Server von OpenStreetMap (u. a. overpass-api.de und weitere Spiegelserver). Die Server liefern die nächste Straße samt eingetragenem Tempolimit zurück. Dabei werden die technisch nötigen Verbindungsdaten (z. B. deine IP-Adresse) an den jeweiligen Server übertragen. Es wird keine Nutzerkennung und kein Name übermittelt. Die Funktion ist standardmäßig aus. Ohne sie wird keine Position an diese Server gesendet. Die Fahrtdaten selbst bleiben auf deinem Gerät.</p>
+
+  <h3>Verbesserung der Kartendaten (optional)</h3>
+  <p>Wenn du dich freiwillig mit deinem OpenStreetMap-Konto verbindest, kannst du fehlende Tempolimits melden. Erst nach deiner Bestätigung am Fahrtende werden die Meldungen (Straße und Tempolimit) in dein OSM-Konto geschrieben und sind dort öffentlich sichtbar. Die Anmeldung läuft über die Seite von OpenStreetMap, dein Passwort sieht StreckenBuch nie. Das Zugriffstoken wird verschlüsselt auf dem Gerät gespeichert. Die Verbindung kannst du jederzeit in den Einstellungen trennen. Testfahrten melden nie etwas.</p>
+
+  <p>Rechtsgrundlage für diese beiden Funktionen ist deine Einwilligung durch Einschalten (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie widerrufen, indem du die Funktion ausschaltest.</p>
 
   <h3>openrouteservice (Adresssuche und Strecke)</h3>
   <p>Wenn du einen eigenen Zugangscode einträgst, sendet die App bei der Adresssuche den eingegebenen Text, bei der Streckenberechnung die Koordinaten von Start und Ziel und bei der Ermittlung einer Adresse aus dem Standort die Koordinaten an openrouteservice (Server unter api.heigit.org). Dabei wird dein Zugangscode und, wie bei jeder Internetverbindung, deine IP-Adresse übertragen. Die Nutzung ist freiwillig. Ohne Zugangscode trägst du Adressen und Kilometer von Hand ein. Es gelten die Datenschutzbestimmungen von openrouteservice.</p>

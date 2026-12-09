@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FamilienBuch – SeppDev</title>
-  <meta name="description" content="FamilienBuch: Familienplaner für Android mit Terminen, To-dos, Essen und Haushaltsbuch. Alle Daten bleiben auf dem Handy.">
+  <meta name="description" content="FamilienBuch: Familienkalender, Planer und Ausgaben, alles an einem Ort.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,9 +16,9 @@
 <header class="wrap site-head">
   <a class="brand" href="../">SeppDev</a>
   <nav class="site-nav" aria-label="Hauptmenü">
-    <a href="./">FamilienBuch</a>
-    <a href="../einsatzbuch/">Einsatzbuch</a>
+    <a href="../einsatzbuch/">AuftragsBuch</a>
     <a href="../streckenbuch/">StreckenBuch</a>
+    <a href="../familienbuch/" aria-current="page">FamilienBuch</a>
     <a href="../kassenbuch/">KassenBuch</a>
     <a href="../#kontakt">Kontakt</a>
     <a href="../einstellungen.html">Einstellungen</a>
@@ -28,42 +28,66 @@
 <main class="wrap">
 
   <div class="app-head">
-    <span class="app-icon" style="width:112px; height:112px; display:grid; place-items:center; font-size:3.5rem; background:var(--accent-soft);" aria-hidden="true">👨‍👩‍👧</span>
+    <img class="app-icon" src="icon.png" width="112" height="112" alt="FamilienBuch-Icon">
     <div>
       <h1>FamilienBuch</h1>
-      <p class="lede">Der Familienplaner für dein Handy. Alle Daten bleiben auf deinem Gerät.</p>
+      <p class="lede">Familienkalender, Planer und Ausgaben, alles an einem Ort.</p>
     </div>
   </div>
 
   <section aria-labelledby="stand-titel">
     <h2 id="stand-titel">Stand</h2>
-    <p>Die App ist in Vorbereitung. Hier folgen bald Screenshots, der Versionsverlauf und der Weg zum Beta-Test.</p>
+    <p>Die App ist in Vorbereitung. Die Version steht hier, sobald die App im Play Store ist.</p>
+    <p>Android · Sprachen: Deutsch, Englisch, Russisch, Polnisch · Daten nur auf deinem Gerät</p>
+  </section>
+
+  <section aria-labelledby="beschr-titel">
+    <h2 id="beschr-titel">Beschreibung</h2>
+    <p>FamilienBuch hilft dir, den Familienalltag zu ordnen. Du siehst Termine, Aufgaben, Essen und Geburtstage auf einen Blick und behältst Einnahmen und Ausgaben im Griff. Alle Daten bleiben auf deinem Gerät.</p>
   </section>
 
   <section aria-labelledby="funktionen-titel">
-    <h2 id="funktionen-titel">Was drinsteckt</h2>
+    <h2 id="funktionen-titel">Funktionen</h2>
     <div class="feature-grid">
       <article class="feature">
-        <h3>Termine und Wochenplaner</h3>
-        <p>Termine, To-dos und Essen planen. Termine aus deinem Handy-Kalender und Geburtstage aus den Kontakten erscheinen mit, geändert wird dort nichts.</p>
+        <h3>Kalender</h3>
+        <p>Monatsansicht mit Terminen, To-dos, Essen und Anlässen. Feiertage und Monatssummen. Termine aus dem Handy-Kalender erscheinen nur lesend, Geburtstage aus den Kontakten mit Kuchen-Symbol, Foto und Alter.</p>
       </article>
       <article class="feature">
-        <h3>Haushaltsbuch</h3>
-        <p>Einnahmen, Ausgaben, Konten und Kategorien, auf Wunsch mit Belegfotos.</p>
+        <h3>Planer</h3>
+        <p>Wochenplaner mit To-dos, Essensplaner und Anlässen mit Erinnerung. Zutaten aus dem Essensplaner wandern in die Einkaufsliste. Geburtstage erscheinen oben am Tag.</p>
       </article>
       <article class="feature">
-        <h3>Erinnerungen</h3>
-        <p>Benachrichtigungen für deine Einträge, auch nach einem Neustart des Handys.</p>
+        <h3>Einkaufslisten</h3>
+        <p>Listen je Laden oder Online-Shop, mit Erinnerung je Liste. Links aus Shops übernimmst du per Teilen in die Liste.</p>
       </article>
       <article class="feature">
-        <h3>Gesperrt und gesichert</h3>
-        <p>App-Sperre mit PIN, Fingerabdruck oder Gesicht. Datensicherungen sind verschlüsselt, den Speicherort wählst du selbst.</p>
+        <h3>Geld</h3>
+        <p>Buchungen für Einnahmen und Ausgaben, mit Kategorien, Konten und Belegfotos. Übersicht für Monat und Jahr mit Einnahmen, Ausgaben und Saldo, dazu Ausgaben nach Kategorie, Kontostände und Jahresübersicht.</p>
+      </article>
+      <article class="feature">
+        <h3>Sicherheit und Daten</h3>
+        <p>Verschlüsselte Datensicherung mit Passwort oder 24 Wörtern, auf Wunsch automatisch. App-Sperre mit PIN oder Fingerabdruck und geschützte Bereiche. Beträge lassen sich ausblenden.</p>
+      </article>
+      <article class="feature">
+        <h3>App-Icon</h3>
+        <p>Zehn wählbare Icons: fünf Farben (Standard, Grün, Rot, Violett, Orange) in zwei Arten, Normal und Haus. Die Auswahl steht unter Einstellungen, App-Einstellungen, Aussehen.</p>
       </article>
       <article class="feature">
         <h3>Ohne Internet</h3>
-        <p>Die App hat keine Internetberechtigung, keine Werbung und kein Tracking.</p>
+        <p>Die App hat keine Internetberechtigung, keine Werbung und kein Tracking. Die Berechtigungen dienen nur den genannten Funktionen: Kontakte lesen (Geburtstage), Kalender lesen, Benachrichtigungen und Biometrie für die App-Sperre.</p>
       </article>
     </div>
+  </section>
+
+  <section aria-labelledby="bilder-titel">
+    <h2 id="bilder-titel">Bilder</h2>
+    <p>Bisher nur das App-Icon. Screenshots folgen mit der Veröffentlichung im Play Store.</p>
+  </section>
+
+  <section aria-labelledby="verlauf-titel">
+    <h2 id="verlauf-titel">Versionsverlauf</h2>
+    <p>Der Versionsverlauf beginnt mit der Veröffentlichung im Play Store.</p>
   </section>
 
   <section aria-labelledby="daten-titel">
@@ -71,10 +95,11 @@
     <p>Alle Daten bleiben auf deinem Handy. Die vollständige Datenschutzerklärung findest du <a href="datenschutz.html">hier</a>.</p>
   </section>
 
-  <section id="kontakt">
-    <h2>Kontakt</h2>
+  <section id="kontakt" aria-labelledby="kontakt-titel">
+    <h2 id="kontakt-titel">Kontakt</h2>
     <p>Fragen oder Wünsche: <a href="mailto:info@seppdev.de">info@seppdev.de</a></p>
   </section>
+
 </main>
 
 <footer class="site-foot">
