@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>StreckenBuch – SeppDev</title>
-  <meta name="description" content="StreckenBuch: Fahrtenbuch für Android, auf Wunsch mit Tempolimit-Anzeige und aktuellen Tankpreisen.">
+  <meta name="description" content="StreckenBuch: Fahrtenbuch für Android, auf Wunsch mit Tempolimit-Anzeige, aktuellen Tankpreisen und Kontakten als Fahrtziele.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,13 +38,13 @@
     <img class="app-icon" src="icon.png" width="112" height="112" alt="StreckenBuch-Icon">
     <div>
       <h1>StreckenBuch</h1>
-      <p class="lede">Fahrtenbuch für Android, auf Wunsch mit Tempolimit-Anzeige und aktuellen Tankpreisen.</p>
+      <p class="lede">Fahrtenbuch für Android, auf Wunsch mit Tempolimit-Anzeige, aktuellen Tankpreisen und Kontakten als Fahrtziele.</p>
     </div>
   </div>
 
   <section aria-labelledby="stand-titel">
     <h2 id="stand-titel">Stand</h2>
-    <p>Aktuelle Version: <strong>V26.12.9 (09.12.2026)</strong></p>
+    <p>Aktuelle Version: <strong>V26.12.10 (10.12.2026)</strong></p>
     <p>Die App ist im Play Store verfügbar.</p>
     <p>Android ab Android 8.0 · Sprachen: Deutsch, Englisch, Polnisch, Russisch · Daten nur auf deinem Gerät</p>
     <p><a href="https://play.google.com/store/apps/details?id=app.StreckenBuch.de">Im Play Store ansehen</a></p>
@@ -52,6 +52,16 @@
 
   <section aria-labelledby="verlauf-titel">
     <h2 id="verlauf-titel">Versionsverlauf</h2>
+    <p><strong>V26.12.10</strong> (10.12.2026)</p>
+    <ul>
+      <li>Neuer Reiter „Kontakte“ statt Kalender (die Kalenderansicht ist ausgeblendet): eigene, Handy- und Google-Kontakte, Favoriten, Ausblenden, Kontakt-Fenster mit Navigation, Anrufen, SMS und WhatsApp</li>
+      <li>Neues Fenster „Verkehrszeichen“ mit Lageplan und Meldungen</li>
+      <li>„Fahrt läuft“ neu aufgebaut, ein oder zwei Navi-Knöpfe (Google Maps, Waze, Blitzer.de)</li>
+      <li>Menü: Feld „Fahrzeug“ zum Aufklappen, Fahrzeuge in den Einstellungen unter „Meine Daten“</li>
+      <li>Einstellungen neu geordnet</li>
+      <li>Kontakte, Favoriten und neue Einstellungen in der Datensicherung</li>
+      <li>Hilfe und „Was ist neu“ ergänzt und übersetzt</li>
+    </ul>
     <p><strong>V26.12.9</strong> (09.12.2026)</p>
     <ul>
       <li>Fahrten erfassen und live aufzeichnen, mit Pausen und Gründen</li>
@@ -99,7 +109,7 @@
 
   <section aria-labelledby="beschr-titel">
     <h2 id="beschr-titel">Beschreibung</h2>
-    <p>StreckenBuch führt dein Fahrtenbuch auf dem Handy. Du trägst Fahrten ein oder zeichnest sie live auf. Die App rechnet die gefahrenen Kilometer, führt Tankbuch, Wartungen und Kosten je Fahrzeug und zeigt dir auf Wunsch das Tempolimit der aktuellen Straße. Alle Daten bleiben auf deinem Gerät.</p>
+    <p>StreckenBuch führt dein Fahrtenbuch auf dem Handy. Du trägst Fahrten ein oder zeichnest sie live auf. Die App rechnet die gefahrenen Kilometer, führt Tankbuch, Wartungen und Kosten je Fahrzeug und zeigt dir auf Wunsch das Tempolimit der aktuellen Straße. Aus deinen Kontakten startest du eine Fahrt direkt zur Adresse. Alle Daten bleiben auf deinem Gerät.</p>
   </section>
 
   <section aria-labelledby="funktionen-titel">
@@ -111,6 +121,7 @@
           <li>Fahrten erfassen mit Datum, Uhrzeit, Start- und Zielort, Kilometerständen, Zweck, Kategorie und Notizen.</li>
           <li>Fahrt läuft: Die Strecke wird per GPS live aufgezeichnet, auch bei ausgeschaltetem Bildschirm. Eine Mitteilung zeigt, dass die Aufzeichnung läuft.</li>
           <li>Pausen während einer Fahrt, mit Grund oder ohne Grund.</li>
+          <li>„Fahrt läuft“ zeigt Straße, Tacho und Tempolimit-Schild. Ein oder zwei Navi-Knöpfe (Google Maps, Waze, Blitzer.de oder „Jedes Mal fragen“) sind einstellbar. Tippen auf eine Tankstelle startet die Navigation.</li>
           <li>Fahrtenliste mit Suche, Detailansicht und Bearbeiten.</li>
           <li>Favoriten für gespeicherte Adressen und Tankstellen.</li>
           <li>Archiv für erledigte Einträge.</li>
@@ -140,6 +151,29 @@
         </ul>
       </article>
     </div>
+    <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Kontakte</h3>
+    <div class="feature-grid">
+      <article class="feature">
+        <ul style="margin:0;padding-left:1.1rem;">
+          <li>Eigener Reiter „Kontakte“ in der unteren Leiste.</li>
+          <li>Zeigt eigene Kontakte, Handy-Kontakte und Google-Kontakte, jeweils mit Adresse. Handy-Kontakte und jedes Google-Konto lassen sich einzeln ein- und ausschalten. Der Zugriff auf Kontakte ist freiwillig.</li>
+          <li>Eigene Kontakte mit Name, Adresse, Telefonnummer und Foto aus der Galerie.</li>
+          <li>Bis zu 5 Favoriten, nach Nutzung sortiert. Doppelte Kontakte lassen sich ausblenden. „Kontakte neu laden“ liest die Liste neu ein.</li>
+          <li>Das Kontakt-Fenster zeigt Foto, Adresse und alle Nummern, startet die Navigation, legt mit „Neue Fahrt hierher“ eine Fahrt an und bietet Anrufen (Wählfeld), SMS und WhatsApp.</li>
+          <li>Eigene Kontakte, Favoriten und Ausgeblendete sind in der Datensicherung (Teil Einstellungen). Handy- und Google-Kontakte selbst werden nicht gesichert.</li>
+        </ul>
+      </article>
+    </div>
+    <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Verkehrszeichen</h3>
+    <div class="feature-grid">
+      <article class="feature">
+        <ul style="margin:0;padding-left:1.1rem;">
+          <li>Eigenes Fenster im Menü unter „Fahrten“.</li>
+          <li>Lageplan mit gemeldeten Schildern und Tempo-Meldungen, Liste mit „Auf Karte“ und Löschen.</li>
+          <li>„Prüfen und an OpenStreetMap senden“ sendet Tempo-Meldungen erst nach deiner Bestätigung und nach Anmeldung bei OpenStreetMap.</li>
+        </ul>
+      </article>
+    </div>
     <h3 class="gruppe" style="margin:2rem 0 0.75rem;">Tempolimit</h3>
     <div class="feature-grid">
       <article class="feature">
@@ -166,8 +200,7 @@
     <div class="feature-grid">
       <article class="feature">
         <ul style="margin:0;padding-left:1.1rem;">
-          <li>Zeigt Termine der gewählten Kalender an und kann Fahrten aus Terminen vorschlagen.</li>
-          <li>Kann Einträge im Handy-Kalender anlegen.</li>
+          <li>Die Kalenderansicht ist in dieser Version ausgeblendet. Die Kalender-Einstellungen sind unter App-Einstellungen weiter vorhanden.</li>
         </ul>
       </article>
     </div>
@@ -195,8 +228,8 @@
     <div class="feature-grid">
       <article class="feature">
         <ul style="margin:0;padding-left:1.1rem;">
-          <li>App-Einstellungen mit Aussehen, Sprachen und Navigation.</li>
-          <li>Navigation zu Zielen mit Google Maps, Waze oder der Auswahl des Handys.</li>
+          <li>Einstellungen in Bereichen: Meine Daten (mit Fahrzeugen und Unterschrift), App-Einstellungen (Aussehen, Sprachen, Kalender), Funktionen, Sicherheit sowie Test und Beta (Beispieldaten).</li>
+          <li>Navigation zu Zielen mit Google Maps, Waze, Blitzer.de (nur Start der App) oder der Auswahl des Handys.</li>
           <li>Hilfe mit Fragen und Antworten sowie „Was ist neu“ nach jedem Update.</li>
         </ul>
       </article>
@@ -238,12 +271,15 @@
       <li><strong>OpenStreetMap-Konto (Schilder melden):</strong> freiwillig. Die Anmeldung läuft über die Seite von OpenStreetMap, dein Passwort sieht die App nie.</li>
       <li><strong>openrouteservice (Adresssuche und Strecke):</strong> braucht deinen eigenen Zugangscode. Ohne ihn trägst du Adressen und Kilometer von Hand ein.</li>
       <li><strong>Tankerkönig (Tankpreise):</strong> braucht deinen eigenen, kostenlosen Zugangscode.</li>
+      <li><strong>Kontakte:</strong> nur, wenn du Handy-Kontakte oder ein Google-Konto einschaltest. Die Kontakte bleiben auf dem Gerät. Beim Anrufen, SMS oder WhatsApp wird die Nummer an das Wählfeld, die SMS-App oder WhatsApp übergeben.</li>
+      <li><strong>Verkehrszeichen:</strong> Zur Anzeige wird, wie beim Tempolimit, deine ungefähre Position an Overpass-Server von OpenStreetMap gesendet. Nur wenn du sie einschaltest.</li>
       <li><strong>Kalender und Bluetooth:</strong> nur, wenn du die Funktion einschaltest.</li>
     </ul>
     <h3>Berechtigungen</h3>
     <ul>
       <li><strong>Standort (genau und ungefähr):</strong> für die Live-Aufzeichnung, Start- und Zielort und Tankstellen in der Nähe.</li>
       <li><strong>Standort im Hintergrund (optional):</strong> nur für den Start der Fahrt per Auto-Erkennung bei geschlossener App.</li>
+      <li><strong>Kontakte lesen (optional):</strong> nur, wenn Handy-Kontakte oder ein Google-Konto eingeschaltet sind. Eigene Kontakte brauchen sie nicht.</li>
       <li><strong>Bluetooth (Verbindung, optional):</strong> für die Erkennung des gekoppelten Autos. Bis Android 11 zusätzlich die ältere Bluetooth-Berechtigung.</li>
       <li><strong>Kalender lesen und schreiben (optional):</strong> nur, wenn die Kalender-Funktion eingeschaltet ist.</li>
       <li><strong>Mitteilungen:</strong> für die laufende Fahrt, Erinnerungen und Hinweise.</li>
