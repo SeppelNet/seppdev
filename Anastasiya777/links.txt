@@ -1,5 +1,5 @@
 # Wunschliste Anastasiya777
 # Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
 # Wird über seppdev.de/Anastasiya777/Admin gepflegt.
-https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 979.95 | https://m.media-amazon.com/images/I/518A4VFJolL._SL500_.jpg
-https://www.amazon.de/dp/B0CQRBC3Y2 | Govee Neon Rope Light 2, RGBIC Neon LED Strip 5m, Form-Mapping, DIY Design / Kompatibel mit SmartThings, Matter, Alexa und Google Assistant, LED Streifen für Schlafzimmer Wanddekoration, Weiß | 59.99 | https://m.media-amazon.com/images/I/51xC74LrPKL.jpg
+https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 979.95 | https://m.media-amazon.com/images/I/31qCC2oxG4L._SL500_.jpg
+https://www.amazon.de/dp/B0CQRBC3Y2 | Govee Neon Rope Light 2, RGBIC Neon LED Strip 5m, Form-Mapping, DIY Design / Kompatibel mit SmartThings, Matter, Alexa und Google Assistant, LED Streifen für Schlafzimmer Wanddekoration, Weiß | 59.99 | https://m.media-amazon.com/images/I/518A4VFJolL._SL500_.jpg
