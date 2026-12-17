@@ -299,7 +299,7 @@ function titleFromUrl(u){
 function parseLinks(txt){
   return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#")).map(l => {
     let url, title = "", price = "", img = "";
-    if (l.includes(" | ")) [url, title = "", price = "", img = ""] = l.split(" | ").map(x => x.trim());
+    if (l.includes("|")) [url, title = "", price = "", img = ""] = l.split("|").map(x => x.trim());
     else { const i = l.search(/\s/); url = i < 0 ? l : l.slice(0, i); title = i < 0 ? "" : l.slice(i).trim(); }
     const n = Number(price);
     return { url, title: title || titleFromUrl(url),

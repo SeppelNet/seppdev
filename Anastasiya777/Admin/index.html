@@ -212,8 +212,8 @@ function titleFromUrl(u){
   return "";
 }
 function parseLine(l){
-  if (l.includes(" | ")) {
-    const [url, title = "", price = "", img = ""] = l.split(" | ").map(x => x.trim());
+  if (l.includes("|")) {
+    const [url, title = "", price = "", img = ""] = l.split("|").map(x => x.trim());
     return { url, title, price, img };
   }
   const i = l.search(/\s/);
