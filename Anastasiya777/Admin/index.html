@@ -20,7 +20,9 @@
   label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
   input{width:100%;padding:12px;border-radius:10px;border:1px solid #3a3570;background:var(--card2);
     color:var(--text);font-size:1rem}
-  input:focus{outline:2px solid var(--neon2);outline-offset:1px}
+  textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #3a3570;background:var(--card2);
+    color:var(--text);font:inherit;font-size:1rem;resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--neon2);outline-offset:1px}
   button{font:inherit;cursor:pointer;border:0;border-radius:10px}
   .primary{margin-top:14px;width:100%;padding:13px;font-weight:700;color:#fff;
     background:linear-gradient(90deg,var(--neon1),#8a2bff)}
@@ -107,6 +109,13 @@
       <p class="msg" id="addMsg"></p>
     </div>
     <div class="card">
+      <h2>Stream-Zeitplan</h2>
+      <label for="streams">Steht auf der Seite im Reiter „Streams“</label>
+      <textarea id="streams" rows="5" maxlength="1500" placeholder="z. B. Meist abends ab 20 Uhr live"></textarea>
+      <button class="primary" type="button" id="saveStreams">Zeitplan speichern</button>
+      <p class="msg" id="streamMsg"></p>
+    </div>
+    <div class="card">
       <h2 id="listHead">Wünsche</h2>
       <ul class="list" id="list"></ul>
       <p class="hint">Änderungen sind nach etwa einer Minute auf der Seite zu sehen.</p>
@@ -118,6 +127,9 @@
 const REPO = "SeppelNet/seppdev", BRANCH = "main";
 const LINKS_PATH = "Anastasiya777/links.txt";
 const KEY_PATH = "Anastasiya777/Admin/key.json";
+const STREAMS_PATH = "Anastasiya777/streams.txt";
+const STREAMS_HEAD = "# Stream-Zeitplan Anastasiya777 (freier Text). Wird über seppdev.de/Anastasiya777/Admin gepflegt.";
+let STREAM_SHA = null;
 const ITER = 600000;
 const API = "https://api.github.com/repos/" + REPO + "/contents/";
 
@@ -298,6 +310,7 @@ async function start(){
 async function enter(){
   show("#loginBox", false); show("#setupBox", false); show("#adminBox", true); show("#logout", true);
   try { await load(); } catch(e) { msg("#addMsg", "Liste konnte nicht geladen werden: " + e.message, "err"); }
+  try { await loadStreams(); } catch(e) { msg("#streamMsg", "Zeitplan konnte nicht geladen werden: " + e.message, "err"); }
 }
 
 $("#loginForm").onsubmit = async e => {
@@ -384,6 +397,23 @@ $("#addForm").onsubmit = e => {
   if (editing) ITEMS[EDIT] = item; else ITEMS.push(item);
   resetForm();
   save(editing ? "Wunschliste: Wunsch geändert" : "Wunschliste: Wunsch hinzugefügt", editing ? "Änderung gespeichert." : "Wunsch hinzugefügt.");
+};
+
+async function loadStreams(){
+  const f = await getFile(STREAMS_PATH);
+  STREAM_SHA = f ? f.sha : null;
+  $("#streams").value = f ? f.text.split(/\r?\n/).filter(l => !l.trim().startsWith("#")).join("\n").trim() : "";
+}
+$("#saveStreams").onclick = async () => {
+  const b = $("#saveStreams"); b.disabled = true; msg("#streamMsg", "Speichere …");
+  try {
+    const body = $("#streams").value.replace(/\r/g, "").split("\n").map(l => l.replace(/^#+/, "").trimEnd()).join("\n").trim();
+    STREAM_SHA = await putFile(STREAMS_PATH, STREAMS_HEAD + "\n" + body + "\n", STREAM_SHA, "Stream-Zeitplan geändert");
+    msg("#streamMsg", "Zeitplan gespeichert.", "ok");
+  } catch(e) {
+    msg("#streamMsg", "Speichern fehlgeschlagen: " + e.message, "err");
+    try { await loadStreams(); } catch(_) {}
+  } finally { b.disabled = false; }
 };
 
 $("#logout").onclick = () => { TOKEN = null; location.reload(); };
