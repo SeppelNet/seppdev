@@ -247,7 +247,7 @@ function renderGrid(){
         <div class="title">${esc(w.title)}</div>
         ${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}
         <div class="price">${w.oldPrice ? `<s>${eur(w.oldPrice)}</s>` : ""}${eur(w.price) || "Preis auf Amazon"}</div>
-        <a class="btn" href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener">Auf Amazon schenken 🎁</a>
+        <a class="btn" href="${esc(safeUrl(CONFIG.wishlists[0]?.url))}" target="_blank" rel="noopener">Auf Amazon schenken 🎁</a>
       </div>
     </article>`).join("");
 }
