@@ -152,7 +152,7 @@ def build(items):
                 if not it["img"] and e["img"]:
                     it["img"] = e["img"]
                 break
-    manual = [e for k, e in enumerate(existing) if k not in used and "/hz/wishlist/" not in e["url"]]
+    manual = []  # nur Amazon-Liste übernehmen; alte Skript-Einträge werden entfernt
     lines = list(HEADER_LINES) + [line_for(it) for it in items] + [line_for(e) for e in manual]
     return "\n".join(lines) + "\n", manual
 
