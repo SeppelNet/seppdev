@@ -36,6 +36,8 @@
   .row .t{font-weight:600;overflow-wrap:anywhere}
   .row .u{font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .row .u a{color:var(--muted)}
+  .row .p{font-size:.85rem;color:var(--neon2)}
+  .thumb{width:44px;height:44px;border-radius:8px;background:#fff;object-fit:contain;flex:none}
   .ic{width:40px;height:40px;background:var(--card2);color:var(--text);font-size:1.1rem;flex:none}
   .ic:disabled{opacity:.3;cursor:default}
   .ic.del{color:var(--err)}
@@ -88,13 +90,19 @@
   <!-- Verwalten -->
   <div class="hidden" id="adminBox">
     <div class="card">
-      <h2>Neuer Wunsch</h2>
+      <h2 id="formHead">Neuer Wunsch</h2>
       <form id="addForm">
         <label for="url">Amazon-Link (oder den geteilten Text aus der Amazon-App einfügen)</label>
         <input id="url" type="text" inputmode="url" autocomplete="off" required>
         <label for="title">Titel (optional)</label>
         <input id="title" type="text" maxlength="150" autocomplete="off">
+        <label for="price">Preis (optional, z. B. 499,99)</label>
+        <input id="price" type="text" inputmode="decimal" maxlength="12" autocomplete="off">
+        <label for="img">Bild-Link (optional)</label>
+        <input id="img" type="text" inputmode="url" autocomplete="off">
+        <p class="hint">Bild-Link: Artikel im Browser öffnen, lange auf das Bild tippen, „Bildadresse kopieren“ wählen.</p>
         <button class="primary" type="submit" id="addBtn">Hinzufügen</button>
+        <button class="link-btn hidden" type="button" id="cancelEdit">Bearbeiten abbrechen</button>
       </form>
       <p class="msg" id="addMsg"></p>
     </div>
@@ -183,8 +191,7 @@ function parse(text){
     const l = line.trim();
     if (!l) return;
     if (l.startsWith("#")) { HEADER.push(l); return; }
-    const i = l.search(/\s/);
-    ITEMS.push({ url: i < 0 ? l : l.slice(0, i), title: i < 0 ? "" : l.slice(i).trim() });
+    ITEMS.push(parseLine(l));
   });
 }
 function titleFromUrl(u){
@@ -192,7 +199,30 @@ function titleFromUrl(u){
     if (m && !/^(dp|gp)$/i.test(m[1])) return decodeURIComponent(m[1]).replace(/[-_]+/g, " ").trim(); } catch(e) {}
   return "";
 }
-const serialize = () => [...HEADER, ...ITEMS.map(w => w.title ? w.url + " " + w.title : w.url)].join("\n") + "\n";
+function parseLine(l){
+  if (l.includes(" | ")) {
+    const [url, title = "", price = "", img = ""] = l.split(" | ").map(x => x.trim());
+    return { url, title, price, img };
+  }
+  const i = l.search(/\s/);
+  return { url: i < 0 ? l : l.slice(0, i), title: i < 0 ? "" : l.slice(i).trim(), price: "", img: "" };
+}
+const clean = v => String(v || "").replace(/\|/g, "/").replace(/\s+/g, " ").trim();
+const serialize = () => [...HEADER, ...ITEMS.map(w =>
+  [w.url, clean(w.title), w.price || "", w.img || ""].join(" | "))].join("\n") + "\n";
+const IMG_HOST = /(^|\.)(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com)$/i;
+function cleanImg(u){
+  try { const x = new URL(u); return x.protocol === "https:" && IMG_HOST.test(x.hostname) ? x.href : null; }
+  catch(e){ return null; }
+}
+function parsePrice(v){
+  let t = String(v || "").replace(/[€\s]/g, "");
+  if (!t) return "";
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  const n = Number(t);
+  return isFinite(n) && n > 0 ? n.toFixed(2) : null;
+}
+const eur = p => Number(p).toLocaleString("de-DE", { style: "currency", currency: "EUR" });
 
 function render(){
   $("#listHead").textContent = ITEMS.length === 1 ? "1 Wunsch" : ITEMS.length + " Wünsche";
@@ -205,10 +235,14 @@ function render(){
     const u = document.createElement("div"); u.className = "u";
     const a = document.createElement("a"); a.href = w.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = w.url;
     u.appendChild(a); txt.append(t, u);
+    if (w.price) { const pr = document.createElement("div"); pr.className = "p"; pr.textContent = eur(w.price); txt.appendChild(pr); }
     const btn = (label, aria, dis, fn, cls) => { const b = document.createElement("button");
       b.className = "ic " + (cls || ""); b.textContent = label; b.setAttribute("aria-label", aria);
       b.disabled = dis || busy; b.onclick = fn; return b; };
+    if (w.img) { const im = document.createElement("img"); im.className = "thumb"; im.alt = "";
+      im.referrerPolicy = "no-referrer"; im.src = w.img; li.appendChild(im); }
     li.append(txt,
+      btn("✎", "Bearbeiten", false, () => startEdit(i)),
       btn("↑", "Nach oben", i === 0, () => move(i, -1)),
       btn("↓", "Nach unten", i === ITEMS.length - 1, () => move(i, 1)),
       btn("✕", "Löschen", false, () => remove(i), "del"));
@@ -320,15 +354,36 @@ $("#url").addEventListener("input", () => {
   }
 });
 
+let EDIT = -1;
+function resetForm(){
+  EDIT = -1; ["#url", "#title", "#price", "#img"].forEach(x => $(x).value = "");
+  $("#formHead").textContent = "Neuer Wunsch"; $("#addBtn").textContent = "Hinzufügen"; show("#cancelEdit", false);
+}
+function startEdit(i){
+  const w = ITEMS[i]; EDIT = i;
+  $("#url").value = w.url; $("#title").value = w.title || "";
+  $("#price").value = w.price ? String(w.price).replace(".", ",") : ""; $("#img").value = w.img || "";
+  $("#formHead").textContent = "Wunsch bearbeiten"; $("#addBtn").textContent = "Änderung speichern";
+  show("#cancelEdit", true); msg("#addMsg", "");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("#cancelEdit").onclick = () => { resetForm(); msg("#addMsg", ""); };
+
 $("#addForm").onsubmit = e => {
   e.preventDefault();
   const raw = ($("#url").value.match(/https:\/\/\S+/) || [""])[0];
   const url = cleanUrl(raw);
   if (!url) return msg("#addMsg", "Bitte einen Amazon-Link einfügen (https://…amazon.de… oder amzn.eu/…).", "err");
-  const title = $("#title").value.replace(/\s+/g, " ").trim();
-  ITEMS.push({ url, title });
-  $("#url").value = ""; $("#title").value = "";
-  save("Wunschliste: Wunsch hinzugefügt", "Wunsch hinzugefügt.");
+  const price = parsePrice($("#price").value);
+  if (price === null) return msg("#addMsg", "Preis bitte als Zahl eingeben, z. B. 499,99.", "err");
+  const imgRaw = $("#img").value.trim();
+  const img = imgRaw ? cleanImg(imgRaw) : "";
+  if (img === null) return msg("#addMsg", "Bild-Link bitte direkt von Amazon kopieren (beginnt mit https://m.media-amazon.com/…).", "err");
+  const item = { url, title: clean($("#title").value), price, img };
+  const editing = EDIT >= 0;
+  if (editing) ITEMS[EDIT] = item; else ITEMS.push(item);
+  resetForm();
+  save(editing ? "Wunschliste: Wunsch geändert" : "Wunschliste: Wunsch hinzugefügt", editing ? "Änderung gespeichert." : "Wunsch hinzugefügt.");
 };
 
 $("#logout").onclick = () => { TOKEN = null; location.reload(); };

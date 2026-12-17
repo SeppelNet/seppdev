@@ -265,10 +265,13 @@ function titleFromUrl(u){
 }
 function parseLinks(txt){
   return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#")).map(l => {
-    const i = l.search(/\s/);
-    const url = i < 0 ? l : l.slice(0, i);
-    const title = i < 0 ? "" : l.slice(i).trim();
-    return { url, title: title || titleFromUrl(url) };
+    let url, title = "", price = "", img = "";
+    if (l.includes(" | ")) [url, title = "", price = "", img = ""] = l.split(" | ").map(x => x.trim());
+    else { const i = l.search(/\s/); url = i < 0 ? l : l.slice(0, i); title = i < 0 ? "" : l.slice(i).trim(); }
+    const n = Number(price);
+    return { url, title: title || titleFromUrl(url),
+      price: price && isFinite(n) ? n : undefined,
+      img: /^https:\/\//i.test(img) ? img : "" };
   }).filter(w => /^https:\/\//i.test(w.url));
 }
 
