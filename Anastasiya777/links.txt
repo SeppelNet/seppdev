@@ -1,7 +1,10 @@
 # Wunschliste Anastasiya777
 # Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
 # Wird über seppdev.de/Anastasiya777/Admin gepflegt.
+https://www.amazon.de/dp/B0F183NT3F | Frameo WLAN Digitaler Bilderrahmen 10,1 Zoll, HD 1280 * 800 IPS Touchscreen Elektronischer FotoRahmen mit 32GB Speicher, Auto Drehung, Einfache Weitergabe von Fotos Videos über Frameo App | 59.47 | https://m.media-amazon.com/images/I/41VvxbNKBuL._SL500_.jpg
+https://www.amazon.de/dp/B096MV1LGS | CanadianCat Company / Kratzbaum XXL Granville für große & schwere Katzen / beige anthrazit / ca. 157 x 60 x 170 cm Mainecoon | 299.90 | https://m.media-amazon.com/images/I/314qRdWOxkL._SL500_.jpg
+https://www.amazon.de/dp/B0F4335QNF | CanadianCat Company / Kratzstamm Unique - anthrazit / ca. 50 x 40 x 73 cm / Katzenmöbel, Kletterturm, U-Form | 99.90 | https://m.media-amazon.com/images/I/413JuSMYZRL._SL500_.jpg
+https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 999.05 | https://m.media-amazon.com/images/I/31qCC2oxG4L._SL500_.jpg
+https://www.amazon.de/dp/B0CQRBC3Y2 | Govee Neon Rope Light 2, RGBIC Neon LED Strip 5m, Form-Mapping, DIY Design / Kompatibel mit SmartThings, Matter, Alexa und Google Assistant, LED Streifen für Schlafzimmer Wanddekoration, Weiß | 59.99 | https://m.media-amazon.com/images/I/518A4VFJolL._SL500_.jpg
 https://www.amazon.de/dp/B0GWCD6PT4 | FESHFEN Pferdeschwanz Haarteil mit Klammer - Lange Locken Mischung aus Braun Ponytails Claw Clip in Lockige Ponytail Haarteile Synthetik Haare Zopf Extension für Damen, 65 cm | 24.99 | https://m.media-amazon.com/images/I/51pJQo26OoL._SL500_.jpg
 https://www.amazon.de/dp/B0932TM32L | Beliky Girl Sommersprossenstift, Natürlicher Naturgetreuer Sommersprossen-Makeup-Stift, Wasserdichter Langlebiger Sopt-Stift Mit Weichem Punkt für Natürliches Müheloses Versunkenes Makeup (Hellbraun) | 6.98 | https://m.media-amazon.com/images/I/31k+DFV27iL._SL500_.jpg
-https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 979.95 | https://m.media-amazon.com/images/I/31qCC2oxG4L._SL500_.jpg
-https://www.amazon.de/dp/B0CQRBC3Y2 | Govee Neon Rope Light 2, RGBIC Neon LED Strip 5m, Form-Mapping, DIY Design / Kompatibel mit SmartThings, Matter, Alexa und Google Assistant, LED Streifen für Schlafzimmer Wanddekoration, Weiß | 59.99 | https://m.media-amazon.com/images/I/518A4VFJolL._SL500_.jpg
