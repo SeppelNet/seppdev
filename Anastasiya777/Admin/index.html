@@ -158,7 +158,16 @@ async function getFile(path){
 async function putFile(path, text, sha, message){
   const r = await gh(path, { method: "PUT", body: JSON.stringify({
     message, branch: BRANCH, content: b64(enc.encode(text)), ...(sha ? { sha } : {}) }) });
-  if (!r.ok) throw new Error(r.status === 409 ? "Datei wurde zwischendurch geändert, bitte neu laden." : "GitHub " + r.status);
+  if (!r.ok) {
+    const txt = {
+      401: "Der Schlüssel ist ungültig oder abgelaufen.",
+      403: "Der Schlüssel darf seppdev nicht ändern. Bei einem Classic-Schlüssel muss „public_repo“ angehakt sein.",
+      404: "Der Schlüssel hat keinen Zugriff auf SeppelNet/seppdev.",
+      409: "Datei wurde zwischendurch geändert, bitte neu laden.",
+      422: "Datei wurde zwischendurch geändert, bitte neu laden."
+    }[r.status];
+    throw new Error((txt || "Unbekannter Fehler") + " (GitHub " + r.status + ")");
+  }
   return (await r.json()).content.sha;
 }
 
@@ -283,9 +292,11 @@ $("#setupForm").onsubmit = async e => {
   TOKEN = tok;
   try {
     const repo = await fetch("https://api.github.com/repos/" + REPO, { headers: { "Authorization": "Bearer " + tok } });
-    if (!repo.ok) throw new Error("Schlüssel ungültig oder ohne Zugriff auf " + REPO + ".");
-    const j = await repo.json();
-    if (!j.permissions || !j.permissions.push) throw new Error("Schlüssel darf das Repository nicht ändern.");
+    if (repo.status === 401) throw new Error("Der Schlüssel ist ungültig. Bitte genau kopieren, ohne Leerzeichen. (GitHub 401)");
+    if (!repo.ok) throw new Error("Der Schlüssel hat keinen Zugriff auf " + REPO + ". (GitHub " + repo.status + ")");
+    const scopes = repo.headers.get("X-OAuth-Scopes");
+    if (scopes !== null && !/\b(public_repo|repo)\b/.test(scopes))
+      throw new Error("Beim Classic-Schlüssel fehlt der Haken bei „public_repo“.");
     msg("#setupMsg", "Verschlüssele und speichere …");
     const k = await encryptToken(tok, p1);
     const old = await getFile(KEY_PATH);
