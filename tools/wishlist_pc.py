@@ -67,7 +67,9 @@ def parse(page):
         else:
             continue  # ohne Produktlink lieber weglassen
         price = ""
-        m_price = re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', block) or \
+        # Aktueller Preis steht im Block itemPrice_<ID> (nicht der alte "war"-Preis)
+        m_price = re.search(r'id="itemPrice_[^"]*"[^>]*>\s*<span class="a-offscreen">\s*([0-9.]+,[0-9]{2})\s*€', block) or \
+            re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', block) or \
             re.search(r'class="a-offscreen">\s*([0-9.]+,[0-9]{2})\s*€', block)
         if m_price:
             v = m_price.group(1).replace(".", "").replace(",", ".") if "," in m_price.group(1) else m_price.group(1)
