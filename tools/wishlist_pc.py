@@ -1,0 +1,176 @@
+r"""Holt Anastasiyas Amazon-Wunschliste und trägt sie in Anastasiya777/links.txt ein.
+
+Aufruf im Ordner C:\Users\Kai\seppdev:
+    python tools\wishlist_pc.py              -> zeigt nur, was sich ändern würde (nichts wird gespeichert)
+    python tools\wishlist_pc.py --schreiben  -> schreibt links.txt und lädt sie mit git zu GitHub hoch
+
+Voraussetzungen: Python 3 und git, und git ist auf diesem PC schon bei GitHub angemeldet.
+Der Schlüssel steht NICHT in diesem Skript.
+"""
+import html
+import os
+import re
+import subprocess
+import sys
+import urllib.request
+
+REPO_DIR = os.path.abspath(os.getcwd())
+LINKS = os.path.join(REPO_DIR, "Anastasiya777", "links.txt")
+LIST_ID = "11MLUQPDPBN51"
+BASE = "https://www.amazon.de"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml",
+    "Accept-Language": "de-DE,de;q=0.9",
+}
+HEADER_LINES = [
+    "# Wunschliste Anastasiya777",
+    "# Pro Zeile ein Amazon-Link, optional dahinter ein Titel.",
+    "# Wird über seppdev.de/Anastasiya777/Admin gepflegt.",
+]
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def text(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def parse(page):
+    """Liest die Wünsche einer Seite. Gibt (liste, link_zur_naechsten_seite) zurück."""
+    items = []
+    for b in re.split(r'(?=<li[^>]+data-itemid=")', page):
+        m_id = re.match(r'<li[^>]+data-itemid="([^"]+)"', b)
+        if not m_id:
+            continue
+        iid = m_id.group(1)
+        m_name = re.search(r'id="itemName_%s"[^>]*?(?:title="([^"]*)")?[^>]*>(.*?)</a>' % re.escape(iid), b, re.S)
+        if not m_name:
+            continue
+        title = html.unescape(m_name.group(1) or "") or text(m_name.group(2))
+        m_href = re.search(r'id="itemName_%s"[^>]*href="([^"]+)"' % re.escape(iid), b) or \
+            re.search(r'href="([^"]+)"[^>]*id="itemName_%s"' % re.escape(iid), b)
+        href = html.unescape(m_href.group(1)) if m_href else ""
+        m_asin = re.search(r"/dp/([A-Z0-9]{10})", href) or re.search(r"ASIN:([A-Z0-9]{10})", b)
+        if m_asin:
+            url = f"{BASE}/dp/{m_asin.group(1)}"
+        elif href.startswith("/"):
+            url = BASE + href.split("?")[0]
+        else:
+            continue  # ohne Produktlink lieber weglassen
+        m_price = re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', b)
+        price = ""
+        if m_price and float(m_price.group(1)) > 0:
+            price = f"{float(m_price.group(1)):.2f}"
+        m_img = re.search(r'id="itemImage_%s".*?<img[^>]+src="([^"]+)"' % re.escape(iid), b, re.S)
+        img = html.unescape(m_img.group(1)) if m_img else ""
+        if not img.startswith("https://"):
+            img = ""
+        img = re.sub(r"\._[^/]*?_\.(jpg|png)$", r"._SL500_.\1", img)
+        items.append({"url": url, "title": title.replace("|", "/").strip(), "price": price, "img": img})
+    m_more = re.search(r'name="showMoreUrl"\s+value="([^"]+)"', page)
+    return items, (html.unescape(m_more.group(1)) if m_more else None)
+
+
+def get_all():
+    url = f"{BASE}/hz/wishlist/ls/{LIST_ID}?viewType=list&sort=default"
+    items, seen = [], set()
+    for _ in range(10):
+        page = fetch(url)
+        if "captcha" in page.lower() and "data-itemid" not in page:
+            sys.exit("Amazon hat den Abruf blockiert (Captcha). Nichts geändert.")
+        new, more = parse(page)
+        for it in new:
+            if it["url"] not in seen:
+                seen.add(it["url"])
+                items.append(it)
+        if not more:
+            break
+        url = BASE + more if more.startswith("/") else more
+    if not items:
+        sys.exit("Keine Wünsche gefunden (Liste leer, privat oder Amazon hat die Seite geändert). Nichts geändert.")
+    return items
+
+
+def line_for(it):
+    return " | ".join([it["url"], it["title"], it["price"], it["img"]])
+
+
+def asin(url):
+    m = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", url or "")
+    return m.group(1) if m else None
+
+
+def parse_line(l):
+    if "|" in l:
+        parts = [p.strip() for p in l.split("|")] + ["", "", ""]
+        return {"url": parts[0], "title": parts[1], "price": parts[2], "img": parts[3]}
+    i = l.find(" ")
+    return {"url": l if i < 0 else l[:i], "title": "" if i < 0 else l[i:].strip(), "price": "", "img": ""}
+
+
+def read_existing():
+    if not os.path.exists(LINKS):
+        return []
+    with open(LINKS, encoding="utf-8") as f:
+        return [parse_line(l.strip()) for l in f if l.strip() and not l.strip().startswith("#")]
+
+
+def build(items):
+    """Amazon-Liste ist maßgeblich. Eigene Bilder von Hand bleiben erhalten, wenn Amazon keins liefert.
+    Von Hand eingetragene Wünsche, die nicht auf der Amazon-Liste stehen, bleiben am Ende erhalten.
+    Einträge, die nur auf die Wunschliste selbst zeigen, werden über den Titel zugeordnet."""
+    existing = read_existing()
+    used = set()
+    for it in items:
+        for k, e in enumerate(existing):
+            if k in used:
+                continue
+            same = (asin(e["url"]) and asin(e["url"]) == asin(it["url"])) or \
+                   ("/hz/wishlist/" in e["url"] and e["title"] and
+                    it["title"].lower().startswith(e["title"].lower()[:25]))
+            if same:
+                used.add(k)
+                if not it["img"] and e["img"]:
+                    it["img"] = e["img"]
+                break
+    manual = [e for k, e in enumerate(existing) if k not in used and "/hz/wishlist/" not in e["url"]]
+    lines = list(HEADER_LINES) + [line_for(it) for it in items] + [line_for(e) for e in manual]
+    return "\n".join(lines) + "\n", manual
+
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=REPO_DIR, check=True, capture_output=True, text=True).stdout
+
+
+def main():
+    schreiben = "--schreiben" in sys.argv
+    items = get_all()
+    content, manual = build(items)
+    old = open(LINKS, encoding="utf-8").read() if os.path.exists(LINKS) else ""
+    print(f"Amazon-Liste: {len(items)} Wünsche.")
+    for it in items:
+        print(f"  - {it['title'][:60]}  |  Preis: {it['price'] or '-'}  |  Bild: {'ja' if it['img'] else 'nein'}")
+    if manual:
+        print(f"Von Hand eingetragen, bleiben erhalten: {len(manual)}")
+    if content == old:
+        print("Keine Änderung.")
+        return
+    if not schreiben:
+        print("\nTESTLAUF: Es wurde nichts gespeichert. Mit --schreiben wirklich übernehmen.")
+        return
+    with open(LINKS, "w", encoding="utf-8") as f:
+        f.write(content)
+    git("add", "Anastasiya777/links.txt")
+    git("commit", "-m", "Wunschliste: automatisch vom PC aktualisiert")
+    git("push", "origin", "main")
+    print("Gespeichert und hochgeladen. Auf der Seite in etwa einer Minute sichtbar.")
+
+
+if __name__ == "__main__":
+    main()
