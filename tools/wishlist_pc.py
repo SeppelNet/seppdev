@@ -42,35 +42,39 @@ def text(s):
 
 
 def parse(page):
-    """Liest die Wünsche einer Seite. Gibt (liste, link_zur_naechsten_seite) zurück."""
+    """Liest die Wünsche einer Seite. Gibt (liste, link_zur_naechsten_seite) zurück.
+    Amazon markiert jeden Wunsch mit id="itemName_<ID>" (Link mit Titel und /dp/ASIN)."""
     items = []
-    for b in re.split(r'(?=<li[^>]+data-itemid=")', page):
-        m_id = re.match(r'<li[^>]+data-itemid="([^"]+)"', b)
-        if not m_id:
-            continue
-        iid = m_id.group(1)
-        m_name = re.search(r'id="itemName_%s"[^>]*?(?:title="([^"]*)")?[^>]*>(.*?)</a>' % re.escape(iid), b, re.S)
-        if not m_name:
-            continue
-        title = html.unescape(m_name.group(1) or "") or text(m_name.group(2))
-        m_href = re.search(r'id="itemName_%s"[^>]*href="([^"]+)"' % re.escape(iid), b) or \
-            re.search(r'href="([^"]+)"[^>]*id="itemName_%s"' % re.escape(iid), b)
+    ids = list(dict.fromkeys(re.findall(r'id="itemName_([A-Za-z0-9]+)"', page)))
+    for iid in ids:
+        start = page.find('id="itemName_%s"' % iid)
+        tag_start = page.rfind("<a", 0, start)
+        tag_end = page.find(">", start)
+        tag = page[tag_start:tag_end + 1]
+        m_title = re.search(r'title="([^"]*)"', tag)
+        m_href = re.search(r'href="([^"]+)"', tag)
+        title = html.unescape(m_title.group(1)) if m_title else ""
         href = html.unescape(m_href.group(1)) if m_href else ""
-        m_asin = re.search(r"/dp/([A-Z0-9]{10})", href) or re.search(r"ASIN:([A-Z0-9]{10})", b)
+        # Block dieses Wunsches: bis zum nächsten Wunsch
+        nxt = [page.find('id="itemName_%s"' % j, start + 1) for j in ids]
+        nxt = [x for x in nxt if x > start]
+        block = page[start: min(nxt) if nxt else len(page)]
+        if not title:
+            title = text(re.sub(r"^.*?>", "", block, count=1))
+        m_asin = re.search(r"/dp/([A-Z0-9]{10})", href) or re.search(r"/(?:gp/product)/([A-Z0-9]{10})", href)
         if m_asin:
             url = f"{BASE}/dp/{m_asin.group(1)}"
-        elif href.startswith("/"):
-            url = BASE + href.split("?")[0]
         else:
             continue  # ohne Produktlink lieber weglassen
-        m_price = re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', b)
         price = ""
-        if m_price and float(m_price.group(1)) > 0:
-            price = f"{float(m_price.group(1)):.2f}"
-        m_img = re.search(r'id="itemImage_%s".*?<img[^>]+src="([^"]+)"' % re.escape(iid), b, re.S)
+        m_price = re.search(r'data-price="([0-9]+(?:\.[0-9]+)?)"', block) or \
+            re.search(r'class="a-offscreen">\s*([0-9.]+,[0-9]{2})\s*€', block)
+        if m_price:
+            v = m_price.group(1).replace(".", "").replace(",", ".") if "," in m_price.group(1) else m_price.group(1)
+            if float(v) > 0:
+                price = f"{float(v):.2f}"
+        m_img = re.search(r'<img[^>]+src="(https://[^"]*media-amazon[^"]+)"', block)
         img = html.unescape(m_img.group(1)) if m_img else ""
-        if not img.startswith("https://"):
-            img = ""
         img = re.sub(r"\._[^/]*?_\.(jpg|png)$", r"._SL500_.\1", img)
         items.append({"url": url, "title": title.replace("|", "/").strip(), "price": price, "img": img})
     m_more = re.search(r'name="showMoreUrl"\s+value="([^"]+)"', page)
