@@ -1,0 +1,3 @@
+# Wunschliste Anastasiya777
+# Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
+# Wird über seppdev.de/Anastasiya777/Admin gepflegt.
