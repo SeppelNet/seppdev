@@ -46,8 +46,10 @@ def parse(page):
     Amazon markiert jeden Wunsch mit id="itemName_<ID>" (Link mit Titel und /dp/ASIN)."""
     items = []
     ids = list(dict.fromkeys(re.findall(r'id="itemName_([A-Za-z0-9]+)"', page)))
-    for iid in ids:
-        start = page.find('id="itemName_%s"' % iid)
+    pos = {iid: page.find('id="itemName_%s"' % iid) for iid in ids}
+    order = sorted(ids, key=lambda k: pos[k])
+    for n, iid in enumerate(order):
+        start = pos[iid]
         tag_start = page.rfind("<a", 0, start)
         tag_end = page.find(">", start)
         tag = page[tag_start:tag_end + 1]
@@ -56,9 +58,7 @@ def parse(page):
         title = html.unescape(m_title.group(1)) if m_title else ""
         href = html.unescape(m_href.group(1)) if m_href else ""
         # Block dieses Wunsches: bis zum nächsten Wunsch
-        nxt = [page.find('id="itemName_%s"' % j, start + 1) for j in ids]
-        nxt = [x for x in nxt if x > start]
-        block = page[start: min(nxt) if nxt else len(page)]
+        block = page[start: pos[order[n + 1]] if n + 1 < len(order) else len(page)]
         if not title:
             title = text(re.sub(r"^.*?>", "", block, count=1))
         m_asin = re.search(r"/dp/([A-Z0-9]{10})", href) or re.search(r"/(?:gp/product)/([A-Z0-9]{10})", href)
@@ -84,7 +84,8 @@ def parse(page):
 def get_all():
     url = f"{BASE}/hz/wishlist/ls/{LIST_ID}?viewType=list&sort=default"
     items, seen = [], set()
-    for _ in range(10):
+    for _ in range(5):
+        print("Lade Seite …", flush=True)
         page = fetch(url)
         if "captcha" in page.lower() and "data-itemid" not in page:
             sys.exit("Amazon hat den Abruf blockiert (Captcha). Nichts geändert.")
