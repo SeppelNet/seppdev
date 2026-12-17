@@ -75,7 +75,13 @@ def parse(page):
             v = m_price.group(1).replace(".", "").replace(",", ".") if "," in m_price.group(1) else m_price.group(1)
             if float(v) > 0:
                 price = f"{float(v):.2f}"
-        m_img = re.search(r'<img[^>]+src="(https://[^"]*media-amazon[^"]+)"', block)
+        # Bild über den Titel (alt="...") suchen, nicht über die Position im Block
+        m_img = None
+        if m_title:
+            m_img = re.search(r'<img alt="' + re.escape(m_title.group(1)) + r'"[^>]+src="(https://[^"]*media-amazon[^"]+)"', page) or \
+                re.search(r'<img[^>]+src="(https://[^"]*media-amazon[^"]+)"', block)
+        else:
+            m_img = re.search(r'<img[^>]+src="(https://[^"]*media-amazon[^"]+)"', block)
         img = html.unescape(m_img.group(1)) if m_img else ""
         img = re.sub(r"\._[^/]*?_\.(jpg|png)$", r"._SL500_.\1", img)
         items.append({"url": url, "title": title.replace("|", "/").strip(), "price": price, "img": img})
