@@ -210,7 +210,7 @@ function parseLine(l){
 const clean = v => String(v || "").replace(/\|/g, "/").replace(/\s+/g, " ").trim();
 const serialize = () => [...HEADER, ...ITEMS.map(w =>
   [w.url, clean(w.title), w.price || "", w.img || ""].join(" | "))].join("\n") + "\n";
-const IMG_HOST = /(^|\.)(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com)$/i;
+const IMG_HOST = /(^|\.)(media-amazon\.com|ssl-images-amazon\.com|images-amazon\.com|seppdev\.de)$/i;
 function cleanImg(u){
   try { const x = new URL(u); return x.protocol === "https:" && IMG_HOST.test(x.hostname) ? x.href : null; }
   catch(e){ return null; }
