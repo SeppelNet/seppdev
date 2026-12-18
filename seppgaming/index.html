@@ -32,6 +32,15 @@
       radial-gradient(600px 400px at 90% 10%, rgba(31,139,255,.18), transparent 60%);
     background-attachment:fixed;
   }
+  /* Banner als Hintergrund, fest stehend (auch auf dem Handy) */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      linear-gradient(rgba(3,2,8,.35), rgba(3,2,8,.35)),
+      url("hintergrund.jpg") center/cover no-repeat;}
+  @media (max-aspect-ratio:1/1){
+    body::before{background:linear-gradient(rgba(3,2,8,.35), rgba(3,2,8,.35)),
+      url("hintergrund_hoch.jpg") center/cover no-repeat;}
+  }
   .wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
 
   /* Live-Banner */
