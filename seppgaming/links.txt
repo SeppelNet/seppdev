@@ -1,3 +1,7 @@
 # Wunschliste SeppGaming
 # Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
 # Wird automatisch vom PC-Skript aktualisiert (tools/wishlist_pc.py).
+https://www.amazon.de/dp/B0D5YKM96B | ELEGOO PLA+ Filament 1.75mm 4KG Schwarz & Weiß / PLA Plus, Härter und Stärker 3D Drucker Filament, Maßgenauigkeit +/-0,02mm, 1kg Spule Kompatibel mit den Meisten 3D Printer | 42.47 | https://m.media-amazon.com/images/I/41UrpQCtKIL._SL500_.jpg
+https://www.amazon.de/dp/B0CMDB29YC | FIFINE Gaming Audio Mixer für PC, RGB Soundkarte für XLR Mikrofon, Audio Interface für Streaming Musiker, Mischpult für Gamer Creators Live YouTube, Individuelle Steuerung, Voice Changer | 46.74 | https://m.media-amazon.com/images/I/41K8zKWLgKL._SL500_.jpg
+https://www.amazon.de/dp/B0BJL8SJ59 | Elgato Stream Deck +, Audiomixer und Studio-Controller / LCD-Tasten, Regler und Touch-Leiste, Multiaktionen, Smart-Profile, Wave-Link-Mixing, Mac und PC | 159.99 | https://m.media-amazon.com/images/I/41fY23nWkML._SL500_.jpg
+https://www.amazon.de/dp/B00J5CA16C | The Return of the First Avenger (Steelbook) (+ Blu-ray 3D) [Blu-ray] | 36.99 | https://m.media-amazon.com/images/I/51+4LaZFr8L._SL500_.jpg
