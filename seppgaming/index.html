@@ -171,9 +171,9 @@ const CONFIG = {
     { type: "discord", label: "Discord", url: "https://discord.gg/UAHVQhaB9" }
   ],
 
-  // Gleiche Amazon-Wunschliste wie Anastasiya777
+  // Eigene Amazon-Wunschliste
   wishlists: [
-    { name: "Wunschliste", url: "https://www.amazon.de/hz/wishlist/ls/11MLUQPDPBN51" }
+    { name: "Wunschliste", url: "https://www.amazon.de/hz/wishlist/ls/1QXGYHJ4LU75C" }
   ],
 
   footer: "© 2026 SeppGaming"
@@ -300,7 +300,7 @@ function parseLinks(txt){
   }).filter(w => /^https:\/\//i.test(w.url));
 }
 
-fetch("../Anastasiya777/links.txt?t=" + Date.now(), { cache: "no-store" })
+fetch("links.txt?t=" + Date.now(), { cache: "no-store" })
   .then(r => r.ok ? r.text().then(t => ({ t, mod: r.headers.get("Last-Modified") })) : Promise.reject())
   .then(({ t, mod }) => {
     const items = parseLinks(t);

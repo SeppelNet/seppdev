@@ -3,6 +3,7 @@ r"""Holt Anastasiyas Amazon-Wunschliste und trägt sie in Anastasiya777/links.tx
 Aufruf im Ordner C:\Users\Kai\seppdev:
     python tools\wishlist_pc.py              -> zeigt nur, was sich ändern würde (nichts wird gespeichert)
     python tools\wishlist_pc.py --schreiben  -> schreibt links.txt und lädt sie mit git zu GitHub hoch
+    python tools\wishlist_pc.py --seite seppgaming --schreiben  -> dasselbe für SeppGaming
 
 Voraussetzungen: Python 3 und git, und git ist auf diesem PC schon bei GitHub angemeldet.
 Der Schlüssel steht NICHT in diesem Skript.
@@ -161,8 +162,21 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=REPO_DIR, check=True, capture_output=True, text=True).stdout
 
 
+SEITEN = {
+    "anastasiya": ("Anastasiya777", "11MLUQPDPBN51", "Anastasiya777"),
+    "seppgaming": ("seppgaming", "1QXGYHJ4LU75C", "SeppGaming"),
+}
+
+
 def main():
+    global LINKS, LIST_ID, HEADER_LINES
     schreiben = "--schreiben" in sys.argv
+    seite = sys.argv[sys.argv.index("--seite") + 1].lower() if "--seite" in sys.argv else "anastasiya"
+    ordner, LIST_ID, name = SEITEN[seite]
+    LINKS = os.path.join(REPO_DIR, ordner, "links.txt")
+    HEADER_LINES = [f"# Wunschliste {name}", HEADER_LINES[1],
+                    "# Wird automatisch vom PC-Skript aktualisiert (tools/wishlist_pc.py)."]
+    print(f"=== {name} ===")
     items = get_all()
     content, manual = build(items)
     old = open(LINKS, encoding="utf-8").read() if os.path.exists(LINKS) else ""
@@ -179,8 +193,8 @@ def main():
         return
     with open(LINKS, "w", encoding="utf-8") as f:
         f.write(content)
-    git("add", "Anastasiya777/links.txt")
-    git("commit", "-m", "Wunschliste: automatisch vom PC aktualisiert")
+    git("add", f"{ordner}/links.txt")
+    git("commit", "-m", f"Wunschliste {name}: automatisch vom PC aktualisiert")
     git("push", "origin", "main")
     print("Gespeichert und hochgeladen. Auf der Seite in etwa einer Minute sichtbar.")
 

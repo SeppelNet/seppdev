@@ -1,0 +1,3 @@
+# Wunschliste SeppGaming
+# Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
+# Wird automatisch vom PC-Skript aktualisiert (tools/wishlist_pc.py).
