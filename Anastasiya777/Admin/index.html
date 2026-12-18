@@ -116,6 +116,13 @@
       <p class="msg" id="streamMsg"></p>
     </div>
     <div class="card">
+      <h2>Stream-Zeitplan SeppGaming</h2>
+      <label for="streams2">Steht auf seppdev.de/seppgaming im Reiter „Streams“</label>
+      <textarea id="streams2" rows="5" maxlength="1500" placeholder="z. B. Freitags ab 19 Uhr live"></textarea>
+      <button class="primary" type="button" id="saveStreams2">Zeitplan speichern</button>
+      <p class="msg" id="streamMsg2"></p>
+    </div>
+    <div class="card">
       <h2 id="listHead">Wünsche</h2>
       <ul class="list" id="list"></ul>
       <p class="hint">Änderungen sind nach etwa einer Minute auf der Seite zu sehen.</p>
@@ -311,6 +318,7 @@ async function enter(){
   show("#loginBox", false); show("#setupBox", false); show("#adminBox", true); show("#logout", true);
   try { await load(); } catch(e) { msg("#addMsg", "Liste konnte nicht geladen werden: " + e.message, "err"); }
   try { await loadStreams(); } catch(e) { msg("#streamMsg", "Zeitplan konnte nicht geladen werden: " + e.message, "err"); }
+  try { await loadStreams2(); } catch(e) { msg("#streamMsg2", "Zeitplan konnte nicht geladen werden: " + e.message, "err"); }
 }
 
 $("#loginForm").onsubmit = async e => {
@@ -413,6 +421,26 @@ $("#saveStreams").onclick = async () => {
   } catch(e) {
     msg("#streamMsg", "Speichern fehlgeschlagen: " + e.message, "err");
     try { await loadStreams(); } catch(_) {}
+  } finally { b.disabled = false; }
+};
+
+const STREAMS2_PATH = "seppgaming/streams.txt";
+const STREAMS2_HEAD = "# Stream-Zeitplan SeppGaming (freier Text). Wird über seppdev.de/Anastasiya777/Admin gepflegt.";
+let STREAM2_SHA = null;
+async function loadStreams2(){
+  const f = await getFile(STREAMS2_PATH);
+  STREAM2_SHA = f ? f.sha : null;
+  $("#streams2").value = f ? f.text.split(/\r?\n/).filter(l => !l.trim().startsWith("#")).join("\n").trim() : "";
+}
+$("#saveStreams2").onclick = async () => {
+  const b = $("#saveStreams2"); b.disabled = true; msg("#streamMsg2", "Speichere …");
+  try {
+    const body = $("#streams2").value.replace(/\r/g, "").split("\n").map(l => l.replace(/^#+/, "").trimEnd()).join("\n").trim();
+    STREAM2_SHA = await putFile(STREAMS2_PATH, STREAMS2_HEAD + "\n" + body + "\n", STREAM2_SHA, "SeppGaming: Stream-Zeitplan geändert");
+    msg("#streamMsg2", "Zeitplan gespeichert.", "ok");
+  } catch(e) {
+    msg("#streamMsg2", "Speichern fehlgeschlagen: " + e.message, "err");
+    try { await loadStreams2(); } catch(_) {}
   } finally { b.disabled = false; }
 };
 

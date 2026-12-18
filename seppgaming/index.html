@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SeppGaming</title>
+<meta name="description" content="Live auf TikTok – Links, Streams und Wunschliste">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeppGaming">
+<meta property="og:title" content="SeppGaming">
+<meta property="og:description" content="Live auf TikTok – Links, Streams und Wunschliste">
+<meta property="og:url" content="https://seppdev.de/seppgaming/">
+<meta property="og:image" content="https://seppdev.de/seppgaming/avatar.jpg">
+<meta property="og:image:width" content="320">
+<meta property="og:image:height" content="320">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SeppGaming">
+<meta name="twitter:description" content="Live auf TikTok – Links, Streams und Wunschliste">
+<meta name="twitter:image" content="https://seppdev.de/seppgaming/avatar.jpg">
+<style>
+  :root{
+    --bg:#030208; --card:#110c22; --card2:#1a1236; --text:#f3f0ff; --muted:#9a93c8;
+    --neon1:#b026ff; --neon2:#1f8bff; --ok:#3dffa2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--text); min-height:100vh;
+    background-image:
+      radial-gradient(600px 400px at 15% -5%, rgba(176,38,255,.22), transparent 60%),
+      radial-gradient(600px 400px at 90% 10%, rgba(31,139,255,.18), transparent 60%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+
+  /* Live-Banner */
+  .live{display:none;margin-bottom:18px;padding:14px 16px;border-radius:14px;
+    background:linear-gradient(90deg,var(--neon1),#2a5bff);color:#fff;text-decoration:none;
+    font-weight:700;align-items:center;gap:10px;box-shadow:0 0 24px rgba(176,38,255,.55)}
+  .live.on{display:flex}
+  .dot{width:10px;height:10px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+  .live .go{margin-left:auto;font-weight:600;opacity:.9}
+
+  /* Profil */
+  .profile{text-align:center;margin-bottom:22px}
+  .avatar{width:116px;height:116px;border-radius:50%;margin:0 auto;display:flex;align-items:center;
+    justify-content:center;font-size:48px;background:var(--card2);overflow:hidden;
+    border:2px solid var(--neon2);box-shadow:0 0 22px rgba(31,139,255,.55),0 0 40px rgba(176,38,255,.35)}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  h1{margin-top:12px;font-size:1.55rem;text-shadow:0 0 14px rgba(176,38,255,.7)}
+  .handle{color:var(--neon2);font-size:.95rem;margin-top:2px}
+  .bio{color:var(--muted);margin-top:10px;line-height:1.5}
+
+  /* Tabs */
+  .tabs{display:flex;gap:8px;background:var(--card);padding:6px;border-radius:14px;margin-bottom:18px}
+  .tabs button{flex:1;padding:11px;border:0;border-radius:10px;background:transparent;color:var(--muted);
+    font-size:1rem;font-weight:600;cursor:pointer}
+  .tabs button.active{background:var(--card2);color:var(--text);box-shadow:0 0 14px rgba(176,38,255,.45) inset}
+  section{display:none}
+  section.active{display:block}
+
+  /* Links */
+  .links{display:flex;flex-direction:column;gap:12px}
+  .link{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:14px;
+    background:var(--card);color:var(--text);text-decoration:none;font-weight:600;
+    border:1px solid rgba(255,255,255,.08);transition:.2s}
+  .link:hover{transform:translateY(-2px);border-color:var(--neon1);box-shadow:0 0 18px rgba(176,38,255,.5)}
+  .link svg{width:22px;height:22px;flex:none}
+  .link .arr{margin-left:auto;color:var(--muted)}
+
+  /* Wunschliste */
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:var(--card);
+    color:var(--muted);cursor:pointer;font-size:.9rem}
+  .chip.active{color:#fff;border-color:var(--neon2);box-shadow:0 0 12px rgba(31,139,255,.5)}
+  select{margin-left:auto;background:var(--card);color:var(--text);border:1px solid rgba(255,255,255,.15);
+    border-radius:10px;padding:7px 10px;font-size:.9rem}
+  .meta{color:var(--muted);font-size:.82rem;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+  .item{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);
+    display:flex;flex-direction:column;transition:.2s}
+  .item:hover{border-color:var(--neon2);box-shadow:0 0 18px rgba(31,139,255,.35)}
+  .item .img{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center;
+    font-size:54px;overflow:hidden;position:relative}
+  .item .img.empty{background:var(--card2)}
+  .item .img img{width:100%;height:100%;object-fit:contain;padding:10px}
+  .badge{position:absolute;top:8px;left:8px;background:var(--ok);color:#04150d;font-size:.72rem;font-weight:800;
+    padding:3px 8px;border-radius:999px}
+  .item .body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .shop{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}
+  .title{font-weight:650;line-height:1.3;font-size:.92rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .note{color:var(--muted);font-size:.8rem}
+  .price{margin-top:auto;font-weight:800;color:var(--neon2)}
+  .price s{color:var(--muted);font-weight:500;margin-right:6px}
+  .btn{display:block;text-align:center;padding:10px;border-radius:10px;font-weight:700;text-decoration:none;
+    background:linear-gradient(90deg,var(--neon1),#2a5bff);color:#fff}
+  .empty-msg{text-align:center;color:var(--muted);padding:30px 0}
+  .all{display:block;text-align:center;margin-top:18px;color:var(--neon2);text-decoration:none;font-weight:600}
+  .streams{background:var(--card);border-radius:16px;padding:20px;border:1px solid rgba(255,255,255,.08);
+    white-space:pre-line;line-height:1.6;font-size:1rem}
+  .streams.empty{color:var(--muted);text-align:center}
+  .streams-tt{display:block;text-align:center;margin-top:16px;color:var(--neon2);text-decoration:none;font-weight:600}
+  footer{margin-top:34px;text-align:center;color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a id="live" class="live" target="_blank" rel="noopener">
+    <i class="dot"></i><span id="liveText"></span><span class="go">Jetzt zuschauen →</span>
+  </a>
+
+  <header class="profile">
+    <div id="avatar" class="avatar">🍓</div>
+    <h1 id="name"></h1>
+    <div id="handle" class="handle"></div>
+    <p id="bio" class="bio"></p>
+  </header>
+
+  <nav class="tabs">
+    <button class="active" data-tab="links">Links</button>
+    <button data-tab="streams">Streams</button>
+    <button data-tab="wish">Wunschliste</button>
+  </nav>
+
+  <section id="links" class="active"><div class="links" id="linkList"></div></section>
+
+  <section id="streams">
+    <div class="streams empty" id="streamText">Zeitplan folgt.</div>
+    <a class="streams-tt" id="streamLink" target="_blank" rel="noopener">Auf TikTok folgen ↗</a>
+  </section>
+
+  <section id="wish">
+    <div class="toolbar">
+      <div class="chips" id="cats"></div>
+      <select id="sort" aria-label="Sortierung">
+        <option value="default">Sortierung: Standard</option>
+        <option value="asc">Preis aufsteigend</option>
+        <option value="desc">Preis absteigend</option>
+      </select>
+    </div>
+    <div class="meta"><span id="count"></span><span id="updated"></span></div>
+    <div class="grid" id="grid"></div>
+    <a class="all" id="allLink" target="_blank" rel="noopener">Ganze Wunschliste auf Amazon ansehen ↗</a>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+/* ==========================================================
+   EINSTELLUNGEN – hier anpassen
+   ========================================================== */
+const CONFIG = {
+  name: "SeppGaming",
+  handle: "@.seppgaming",
+  bio: "🎮 Willkommen bei SeppGaming!",
+  tiktok: ".seppgaming",
+
+  avatarEmoji: "🎮",
+  avatar: "avatar.jpg",
+
+  // Live-Banner: auf true setzen, wenn du live bist
+  live: { on: false, text: "Ich bin gerade live auf TikTok!" },
+
+  links: [
+    { type: "tiktok",  label: "TikTok",  url: "https://www.tiktok.com/@.seppgaming" },
+    { type: "discord", label: "Discord (Link folgt)", url: "" }
+  ],
+
+  // Gleiche Amazon-Wunschliste wie Anastasiya777
+  wishlists: [
+    { name: "Wunschliste", url: "https://www.amazon.de/hz/wishlist/ls/11MLUQPDPBN51" }
+  ],
+
+  footer: "© 2026 SeppGaming"
+};
+
+const SAMPLE = { updated: "", items: [] };
+/* ========================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^(https?:\/\/|data:image\/)/i.test(u || "") ? u : "#";
+const eur = n => typeof n === "number" ? n.toLocaleString("de-DE",{style:"currency",currency:"EUR"}) : "";
+
+const ICONS = {
+  tiktok: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 5.3A16.5 16.5 0 0 0 15.2 4l-.5 1a15 15 0 0 0-5.4 0l-.5-1a16.5 16.5 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.7 16.7a16.6 16.6 0 0 0 5 2.5l1.1-1.7a10.7 10.7 0 0 1-1.7-.8l.4-.3a11.8 11.8 0 0 0 11 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.5 16.5 0 0 0 5-2.5c.4-4.3-.7-8-2.9-11.4zM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+};
+
+/* Profil */
+document.title = CONFIG.name;
+$("#name").textContent = CONFIG.name;
+$("#handle").textContent = CONFIG.handle;
+$("#bio").textContent = CONFIG.bio;
+$("#footer").textContent = CONFIG.footer;
+
+$("#avatar").textContent = CONFIG.avatarEmoji;
+if (CONFIG.avatar) {
+  const img = new Image();
+  img.alt = CONFIG.name;
+  img.referrerPolicy = "no-referrer";
+  img.onload = () => { $("#avatar").textContent = ""; $("#avatar").appendChild(img); };
+  img.src = CONFIG.avatar;
+}
+
+if (CONFIG.live.on) {
+  const l = $("#live"); l.classList.add("on");
+  l.href = `https://www.tiktok.com/@${encodeURIComponent(CONFIG.tiktok)}/live`;
+  $("#liveText").textContent = CONFIG.live.text;
+}
+
+$("#linkList").innerHTML = CONFIG.links.map(l =>
+  `<a class="link" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener">
+     ${ICONS[l.type] || ICONS.link}<span>${esc(l.label)}</span><span class="arr">↗</span></a>`).join("");
+
+$("#allLink").href = safeUrl(CONFIG.wishlists[0]?.url);
+
+/* Tabs */
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === b.dataset.tab));
+});
+
+/* Wunschliste */
+let DATA = SAMPLE, cat = "Alle", sort = "default";
+
+function renderCats(){
+  const lists = [...new Set(DATA.items.map(i => i.list).filter(Boolean))];
+  const cats = lists.length > 1 ? ["Alle", ...lists] : [];
+  $("#cats").innerHTML = cats.map(c =>
+    `<button class="chip ${c===cat?"active":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#cats").querySelectorAll(".chip").forEach(b => b.onclick = () => { cat = b.dataset.c; renderCats(); renderGrid(); });
+}
+
+function renderGrid(){
+  let items = DATA.items.filter(w => cat === "Alle" || w.list === cat);
+  if (sort === "asc")  items = [...items].sort((a,b) => (a.price ?? 1e9) - (b.price ?? 1e9));
+  if (sort === "desc") items = [...items].sort((a,b) => (b.price ?? -1) - (a.price ?? -1));
+
+  $("#count").textContent = items.length + (items.length === 1 ? " Wunsch" : " Wünsche");
+  $("#updated").textContent = DATA.updated
+    ? "Stand: " + new Date(DATA.updated).toLocaleDateString("de-DE")
+    : "Beispieldaten";
+
+  if (!items.length) { $("#grid").innerHTML = `<p class="empty-msg">Alle Wünsche erfüllt – danke! 💖</p>`; return; }
+
+  $("#grid").innerHTML = items.map(w => `
+    <article class="item">
+      <div class="img ${w.img ? "" : "empty"}">
+        ${w.img ? `<img src="${esc(safeUrl(w.img))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "🎁"}
+        ${w.oldPrice ? `<span class="badge">Angebot</span>` : ""}
+      </div>
+      <div class="body">
+        <div class="shop">amazon.de</div>
+        <div class="title">${esc(w.title)}</div>
+        ${w.note ? `<div class="note">${esc(w.note)}</div>` : ""}
+        <div class="price">${w.oldPrice ? `<s>${eur(w.oldPrice)}</s>` : ""}${eur(w.price) || "Preis auf Amazon"}</div>
+        <a class="btn" href="${esc(safeUrl(CONFIG.wishlists[0]?.url))}" target="_blank" rel="noopener">Auf Amazon schenken 🎁</a>
+      </div>
+    </article>`).join("");
+}
+
+$("#sort").onchange = e => { sort = e.target.value; renderGrid(); };
+
+/* Stream-Zeitplan aus streams.txt (über die Admin-Seite gepflegt) */
+$("#streamLink").href = `https://www.tiktok.com/@${encodeURIComponent(CONFIG.tiktok)}`;
+fetch("streams.txt?t=" + Date.now(), { cache: "no-store" })
+  .then(r => r.ok ? r.text() : Promise.reject())
+  .then(t => {
+    const txt = t.split(/\r?\n/).filter(l => !l.trim().startsWith("#")).join("\n").trim();
+    if (txt) { $("#streamText").textContent = txt; $("#streamText").classList.remove("empty"); }
+  })
+  .catch(() => {});
+
+/* Wünsche aus links.txt laden (wird über die Admin-Seite gepflegt).
+   Pro Zeile: Link, optional dahinter ein Titel. Zeilen mit # werden ignoriert. */
+function titleFromUrl(u){
+  try {
+    const m = new URL(u).pathname.match(/^\/([^/]+)\/(?:dp|gp\/product)\//);
+    if (m && !/^(dp|gp)$/i.test(m[1])) return decodeURIComponent(m[1]).replace(/[-_]+/g, " ").trim();
+  } catch(e) {}
+  return "Wunsch";
+}
+function parseLinks(txt){
+  return txt.split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith("#")).map(l => {
+    let url, title = "", price = "", img = "";
+    if (l.includes("|")) [url, title = "", price = "", img = ""] = l.split("|").map(x => x.trim());
+    else { const i = l.search(/\s/); url = i < 0 ? l : l.slice(0, i); title = i < 0 ? "" : l.slice(i).trim(); }
+    const n = Number(price);
+    return { url, title: title || titleFromUrl(url),
+      price: price && isFinite(n) ? n : undefined,
+      img: /^https:\/\//i.test(img) ? img : "" };
+  }).filter(w => /^https:\/\//i.test(w.url));
+}
+
+fetch("../Anastasiya777/links.txt?t=" + Date.now(), { cache: "no-store" })
+  .then(r => r.ok ? r.text().then(t => ({ t, mod: r.headers.get("Last-Modified") })) : Promise.reject())
+  .then(({ t, mod }) => {
+    const items = parseLinks(t);
+    if (items.length) DATA = { updated: mod ? new Date(mod).toISOString() : "", items };
+  })
+  .catch(() => {})
+  .finally(() => {
+    $("#sort").style.display = DATA.items.some(i => typeof i.price === "number") ? "" : "none";
+    renderCats(); renderGrid();
+  });
+</script>
+</body>
+</html>
