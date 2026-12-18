@@ -1,6 +1,7 @@
 # Wunschliste Anastasiya777
 # Pro Zeile ein Amazon-Link, optional dahinter ein Titel.
 # Wird automatisch vom PC-Skript aktualisiert (tools/wishlist_pc.py).
+https://www.amazon.de/dp/B0BMG2LH3W | PlayStation VR2 | 466.53 | https://m.media-amazon.com/images/I/21bt7+-5aOL._SL500_.jpg
 https://www.amazon.de/dp/B0GFD17R4Z | 5-Fach Steckdosenleiste Untertischmontage,2USB-C (PD20W)+2USB-A(QC3.0 18W),4000W Mehrfachsteckdose Untertisch montierbar mit Überlastschutzschalter,Unsichtbare Kabelmanagement-Lösung,2m Kabel,Schwarz | 36.99 | https://m.media-amazon.com/images/I/31E8jmph94L._SL500_.jpg
 https://www.amazon.de/dp/B0FL1HM79R | 5-Fach Steckdosenleiste zur Untertischmontage,2USB-C (PD20W)+2USB-A(QC3.0 18W),4000W Mehrfachsteckdose Untertisch montierbar mit Überlastschutzschalter,Unsichtbare Kabelmanagement-Lösung,2m Kabel | 36.99 | https://m.media-amazon.com/images/I/31yIHwUFa2L._SL500_.jpg
 https://www.amazon.de/dp/B0H6LSMR71 | Govee COB Strip Light 2, RGBIC LED Streifen 3m, 1.000K-10.000K mit Matter / Luminblend+, kompatibel mit Alexa, Google Home, Matter & SmartThings, schlank, für Schlafzimmer | 69.99 | https://m.media-amazon.com/images/I/41X2Xvd-sKL._SL500_.jpg
@@ -27,10 +28,10 @@ https://www.amazon.de/dp/B0BK4FM7TZ | Swarovski Matrix Tennis Halskette, Rundsch
 https://www.amazon.de/dp/B0H6BJ46X3 | Govee COB Strip Light 2 Pro, RGBWWIC LED Streifen 2m mit LuminBlend+,1080lm / Kompatibel mit Alexa, Google Assistant und Matter, Kaltes Licht und warmes Licht 1000K-10000K für Schminktische, Kücheninseln | 89.99 | https://m.media-amazon.com/images/I/41NURQU6T0L._SL500_.jpg
 https://www.amazon.de/dp/B0D4Q978VL | Disney Lilo & Stitch Halskette aus Sterlingsilber für Mädchen, 45 cm | 59.90 | https://m.media-amazon.com/images/I/218yu19zw8L._SL500_.jpg
 https://www.amazon.de/dp/B0HFN7JMWN | Disney Stitch Damen Morgenmantel, Lilo & Stitch, Aristocats Marie | 44.99 | https://m.media-amazon.com/images/I/31zUOLNGLhL._SL500_.jpg
-https://www.amazon.de/dp/B0F9PFMKS7 | Pandora Disney Lilo und Stitch Angel Charm, Sterling-Silber / Geschenk für Fans von Lilo und Stitch, Emaille in Violett und Rosa | 55.30 | https://m.media-amazon.com/images/I/41wsZ6dQ0IL._SL500_.jpg
+https://www.amazon.de/dp/B0F9PFMKS7 | Pandora Disney Lilo und Stitch Angel Charm, Sterling-Silber / Geschenk für Fans von Lilo und Stitch, Emaille in Violett und Rosa | 55.77 | https://m.media-amazon.com/images/I/41wsZ6dQ0IL._SL500_.jpg
 https://www.amazon.de/dp/B0FQCK563G | JBL PartyBox 720, Bluetooth-Partylautsprecher, Schwarz / Dynamischer Lichtshow, IPX4-spritzwassergeschützt, JBL Pro Sound & Auracast Multi-Speaker-Verbindung | 659.00 | https://m.media-amazon.com/images/I/31uxA7AokdL._SL500_.jpg
 https://www.amazon.de/dp/B0F183NT3F | Frameo WLAN Digitaler Bilderrahmen 10,1 Zoll, HD 1280 * 800 IPS Touchscreen Elektronischer FotoRahmen mit 32GB Speicher, Auto Drehung, Einfache Weitergabe von Fotos Videos über Frameo App | 59.47 | https://m.media-amazon.com/images/I/41VvxbNKBuL._SL500_.jpg
 https://www.amazon.de/dp/B096MV1LGS | CanadianCat Company / Kratzbaum XXL Granville für große & schwere Katzen / beige anthrazit / ca. 157 x 60 x 170 cm Mainecoon | 299.90 | https://m.media-amazon.com/images/I/314qRdWOxkL._SL500_.jpg
 https://www.amazon.de/dp/B0F4335QNF | CanadianCat Company / Kratzstamm Unique - anthrazit / ca. 50 x 40 x 73 cm / Katzenmöbel, Kletterturm, U-Form | 99.90 | https://m.media-amazon.com/images/I/413JuSMYZRL._SL500_.jpg
-https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 979.94 | https://m.media-amazon.com/images/I/31qCC2oxG4L._SL500_.jpg
+https://www.amazon.de/dp/B0FP2S1MNB | Playstation®5 Konsole – 1TB | 978.99 | https://m.media-amazon.com/images/I/31qCC2oxG4L._SL500_.jpg
 https://www.amazon.de/dp/B0CQRBC3Y2 | Govee Neon Rope Light 2, RGBIC Neon LED Strip 5m, Form-Mapping, DIY Design / Kompatibel mit SmartThings, Matter, Alexa und Google Assistant, LED Streifen für Schlafzimmer Wanddekoration, Weiß | 59.99 | https://m.media-amazon.com/images/I/518A4VFJolL._SL500_.jpg
