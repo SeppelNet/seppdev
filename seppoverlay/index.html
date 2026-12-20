@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SeppOverlay – kostenloses TikTok-LIVE-Overlay-Tool</title>
+<meta name="description" content="SeppOverlay (SO) ist ein kostenloses Overlay-Tool für TikTok LIVE. Alerts, Widgets, Themen, Sounds und Spiele – für Windows, ohne Abo.">
+<style>
+:root{--bg:#14162e;--panel:#1d2040;--line:#343866;--txt:#eef0ff;--mut:#a9aed6;--acc:#7a62ff;--acc2:#4f8bff;--pink:#ff7eb6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:linear-gradient(160deg,#14162e,#24153f);color:var(--txt);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+header.hero{padding:70px 0 50px;text-align:center}
+.badge{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d9ceff;background:rgba(122,98,255,.18);border:1px solid rgba(122,98,255,.45);padding:6px 14px;border-radius:99px}
+h1{font-size:46px;line-height:1.1;margin:18px 0 12px}
+h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--mut);max-width:680px;margin:0 auto}
+.btn{display:inline-block;margin:6px;padding:14px 26px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.free{margin-top:18px;font-size:15px;color:#c9ffe6}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 14px}
+h3{font-size:19px;margin:20px 0 6px}
+p,li{color:#dfe2ff}
+ul{padding-left:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card b{font-size:17px}
+.card p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 58px;margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+.note{background:rgba(255,126,182,.08);border:1px solid rgba(255,126,182,.35);border-radius:14px;padding:14px 16px;margin:16px 0;color:#ffe0ef}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+  <span class="badge">Kostenlos · ohne Abo · ohne Werbung</span>
+  <h1><span>SeppOverlay</span> (SO)</h1>
+  <p class="lead">Dein Overlay-Tool für TikTok LIVE: Alerts, Zähler, Widgets, Themen, Sounds und Spiele – einfach einrichten, sofort loslegen.</p>
+  <p>
+    <a class="btn" href="DOWNLOAD-LINK-HIER">⬇️ Kostenlos herunterladen</a>
+    <a class="btn ghost" href="#einrichten">So funktioniert’s</a>
+  </p>
+  <p class="free">SO ist und bleibt kostenlos für alle. Es gibt keine Version zum Kaufen.</p>
+</div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <h2>Was ist SeppOverlay?</h2>
+  <p>SeppOverlay ist ein kostenloses Programm für Windows, das deinen TikTok-LIVE-Stream mit Overlays aufwertet. Wenn jemand dir ein Geschenk schickt, dir folgt oder teilt, erscheint das sofort als Alert im Stream. Dazu gibt es Zähler, Ziele, Umfragen, Glücksrad, Gewinnspiele und vieles mehr.</p>
+  <p>SO läuft lokal auf deinem Computer. Du brauchst kein Konto bei SO, kein Passwort und kein Abo. Mit einem Klick fügst du die Overlays in TikTok LIVE Studio ein.</p>
+  <div class="note">Hinweis: SeppOverlay ist ein unabhängiges Hobby-Projekt. Es steht in keiner Verbindung zu TikTok oder ByteDance.</div>
+</section>
+
+<section>
+  <h2>Die wichtigsten Funktionen</h2>
+  <div class="grid">
+    <div class="card"><b>🔔 Alerts</b><p>Follows, Geschenke, Shares, Abos und Ziele erreicht – mit Sound, Text und Animation.</p></div>
+    <div class="card"><b>📊 Widgets</b><p>Likes-Zähler, Ziel-Balken, Top-Unterstützer, Geschenk-Tafel, letzte Ereignisse, Uhr und mehr.</p></div>
+    <div class="card"><b>🎨 Themen</b><p>20 fertige Looks für Feiertage und Jahreszeiten – passt zu deinem eigenen Setup, mit einem Klick zurück.</p></div>
+    <div class="card"><b>🖼️ Rahmen</b><p>Über 80 Rahmen-Vorlagen für deine Kamera und Fenster, von schlicht bis verspielt.</p></div>
+    <div class="card"><b>🔊 Sounds</b><p>Über 80 eigene Sounds, Chat-Befehle wie <code>!applaus</code> und eigene Sounds hochladen.</p></div>
+    <div class="card"><b>🎮 Spiele</b><p>Glücksrad, Chat-Umfrage, Gewinnspiel, Gift-Battle, Subathon-Timer und Vorlesen per Windows-Stimme.</p></div>
+    <div class="card"><b>⭐ Treue-Punkte</b><p>Zuschauer sammeln Punkte, es gibt eine Rangliste und Sounds, die man mit Punkten kauft.</p></div>
+    <div class="card"><b>🛡️ Schutz</b><p>Wortfilter, Sperrliste für Trolle und Link-Filter. Mit einem Knopf stummschalten.</p></div>
+    <div class="card"><b>📱 Handy-Fernbedienung</b><p>Steuere deinen Stream vom Handy aus, über QR-Code im selben WLAN.</p></div>
+    <div class="card"><b>🎛️ Stream Deck</b><p>Ein Plugin für Elgato Stream Deck ist dabei und wird mit einem Klick installiert.</p></div>
+    <div class="card"><b>📈 Live-Berichte</b><p>Nach jedem Stream ein Bericht mit Kurve, Top-Unterstützern und einem Bild zum Teilen.</p></div>
+    <div class="card"><b>🧭 Einfach & Profi</b><p>Der Einfach-Modus zeigt nur das Wichtigste. Im Profi-Modus gibt es alle Einstellungen.</p></div>
+  </div>
+</section>
+
+<section id="einrichten">
+  <h2>So richtest du es ein</h2>
+  <ol class="steps">
+    <li><b>Herunterladen und starten.</b> Die Datei <code>SeppOverlay.exe</code> öffnen. Der Einrichtungs-Assistent führt dich durch die ersten Schritte.</li>
+    <li><b>TikTok-Namen eingeben.</b> Gib deinen Namen ohne @ ein und klicke auf „Verbinden“, sobald du live bist.</li>
+    <li><b>Overlay wählen.</b> Nimm ein fertiges Komplett-Overlay oder ein Thema. Du kannst alles später ändern.</li>
+    <li><b>In TikTok LIVE Studio einfügen.</b> Im Studio als Quelle „Link“ hinzufügen und den Link aus SO einfügen. Das Overlay über das ganze Bild ziehen.</li>
+    <li><b>Testen.</b> Oben auf „Test“ klicken: Alerts und Widgets laufen durch, ohne dass du live sein musst.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Was du brauchst</h2>
+  <table>
+    <tr><th>Was</th><th>Anforderung</th></tr>
+    <tr><td>Betriebssystem</td><td>Windows 10 oder Windows 11</td></tr>
+    <tr><td>Streaming-Programm</td><td>TikTok LIVE Studio</td></tr>
+    <tr><td>Internet</td><td>Für die Verbindung zu TikTok LIVE</td></tr>
+    <tr><td>Optional</td><td>Stream Deck (Elgato), Handy im selben WLAN</td></tr>
+    <tr><td>Kosten</td><td>Kostenlos</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Datenschutz</h2>
+  <ul>
+    <li>SO läuft auf deinem Computer. Deine Einstellungen und Zuschauerdaten bleiben dort im Ordner <code>data</code>.</li>
+    <li>SO fragt kein Passwort ab und braucht keinen Login bei SO.</li>
+    <li>SO sammelt keine Daten über dich und verschickt nichts an den Entwickler.</li>
+    <li>Die Handy-Fernbedienung funktioniert nur im eigenen WLAN und nur mit dem Code aus dem QR-Bild.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Kostet SeppOverlay etwas?</summary><p>Nein. SO ist kostenlos für alle. Es gibt kein Abo, keine Premium-Version und keine Käufe im Programm.</p></details>
+  <details><summary>Muss ich ein Konto anlegen?</summary><p>Nein. Du brauchst nur deinen TikTok-Namen, um dich mit deinem Live zu verbinden.</p></details>
+  <details><summary>Ein Alert erscheint nicht im Stream. Was tun?</summary><p>Prüfe, ob du live bist und SO verbunden ist (oben steht der Status). Starte danach einmal den Test. Bleibt es, schreib uns über den Knopf „Nachricht an SeppDev“ in den Einstellungen.</p></details>
+  <details><summary>Funktioniert es auch mit anderen Streaming-Programmen?</summary><p>SO ist für TikTok LIVE Studio gebaut. Die Overlays sind Web-Links, sie können aber auch in anderen Programmen als Browser-Quelle genutzt werden.</p></details>
+  <details><summary>Wer hat SO gemacht?</summary><p>SO wurde von SeppDev mit Unterstützung von KI programmiert.</p></details>
+</section>
+
+<section>
+  <h2>Kontakt</h2>
+  <p>Fragen, Fehler oder Ideen? Schreib an <a href="mailto:info@seppdev.de" style="color:#b9c8ff">info@seppdev.de</a> oder nutze in SO den Knopf „Nachricht an SeppDev“. Dabei wird nur die Version und dein Modus vorausgefüllt, du schickst die Nachricht selbst ab.</p>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    SeppOverlay (SO) · Version 2.0.0 · kostenlos · mit KI programmiert von SeppDev<br>
+    Kein offizielles Produkt von TikTok oder ByteDance.
+  </div>
+</footer>
+</body>
+</html>
