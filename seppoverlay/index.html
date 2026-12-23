@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SeppOverlay – kostenloses TikTok-LIVE-Overlay-Tool</title>
-<meta name="description" content="SeppOverlay (SO) ist ein kostenloses Overlay-Tool für TikTok LIVE. Alerts, Widgets, Themen, Sounds und Spiele – für Windows, ohne Abo.">
+<meta name="description" content="SeppOverlay (SO) ist ein kostenloses Overlay-Tool für TikTok LIVE: Alerts, Widgets, 54 Themen, Glücksrad, Quiz und Start-, Pause- und Ende-Bild. Für Windows, ohne Abo.">
+<link rel="icon" type="image/png" href="icon.png">
 <style>
 :root{--bg:#14162e;--panel:#1d2040;--line:#343866;--txt:#eef0ff;--mut:#a9aed6;--acc:#7a62ff;--acc2:#4f8bff;--pink:#ff7eb6}
 *{box-sizing:border-box}
@@ -38,20 +39,55 @@ details{background:var(--panel);border:1px solid var(--line);border-radius:14px;
 summary{cursor:pointer;font-weight:700}
 footer{padding:30px 0 50px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
 code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+a{color:#b9c8ff}
+.beta-bar{background:#0E344E;color:#B8D6EA;padding:.7rem 0;font-size:.95rem}.beta-bar a,.beta-bar strong{color:#B8D6EA}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.top a{color:var(--txt);text-decoration:none}.top a:hover{text-decoration:underline}.top .brand{font-weight:700;font-size:20px}.top nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
+header.hero{padding:52px 0 40px}.hero .ico{width:96px;height:96px;display:block;margin:0 auto 18px}
+.soon{display:inline-block;margin:6px;padding:14px 26px;border-radius:14px;font-weight:700;background:rgba(255,255,255,.08);border:1px dashed #6c72b8;color:#d5d9ff}
+.phones{display:flex;justify-content:center;align-items:center;gap:22px;margin:44px 0 0}
+.phones figure{margin:0;flex:0 1 230px}.phones figure:nth-child(2){flex-basis:270px}
+.phones img,.strip img{display:block;width:100%;height:auto;border-radius:26px;border:5px solid #0a0b18;box-shadow:0 0 0 1px #4a4f8c,0 22px 50px rgba(0,0,0,.45)}
+figcaption{margin-top:12px;font-size:14px;color:var(--mut);text-align:center}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:16px;overflow-x:auto;padding:6px 4px 16px;margin-top:20px;scroll-snap-type:x proximity}.strip figure{margin:0;scroll-snap-align:start}.strip img{border-radius:18px;border-width:4px;box-shadow:0 0 0 1px #4a4f8c}
+.shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.4);margin-top:18px}
+.tag{font-size:13px;font-weight:700;color:#ffd1e6;background:rgba(255,126,182,.14);border-radius:99px;padding:4px 12px;vertical-align:middle;margin-left:8px}
+.plain{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}.plain li{padding-left:34px;position:relative}.plain li span{position:absolute;left:0}
+td{overflow-wrap:anywhere}footer a{margin:0 8px}
+@media (max-width:640px){h1{font-size:36px}h2{font-size:25px}.lead{font-size:17px}.phones{gap:12px}.phones figure:nth-child(3){display:none}.phones figure{flex:1 1 0!important}.phones img{border-radius:18px;border-width:4px}section{padding:30px 0}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
 
+<div class="beta-bar">
+  <div class="wrap"><span><strong>Beta-Test:</strong> Meine Android-Apps suchen neue Tester.</span> <a href="../#testen">Jetzt mitmachen</a></div>
+</div>
+
+<div class="wrap top">
+  <a class="brand" href="../">SeppDev</a>
+  <nav aria-label="Hauptmenü"><a href="#neu">Neu in 3.0</a><a href="#funktionen">Funktionen</a><a href="#einrichten">Einrichten</a><a href="#datenschutz">Datenschutz</a><a href="#fragen">Fragen</a><a href="#kontakt">Kontakt</a></nav>
+</div>
+
+<main>
 <header class="hero">
 <div class="wrap">
+  <img class="ico" src="icon.png" width="96" height="96" alt="">
   <span class="badge">Kostenlos · ohne Abo · ohne Werbung</span>
   <h1><span>SeppOverlay</span> (SO)</h1>
-  <p class="lead">Dein Overlay-Tool für TikTok LIVE: Alerts, Zähler, Widgets, Themen, Sounds und Spiele – einfach einrichten, sofort loslegen.</p>
+  <p class="lead">Dein Overlay-Tool für TikTok LIVE auf Windows: Alerts, Widgets, Themen, Sounds und Spiele. Einfach einrichten und fast alles selbst einstellen.</p>
   <p>
-    <a class="btn" href="DOWNLOAD-LINK-HIER">⬇️ Kostenlos herunterladen</a>
-    <a class="btn ghost" href="#einrichten">So funktioniert’s</a>
+    <!-- Sobald 3.0 bei GitHub liegt: <a class="btn" href="https://github.com/SeppelNet/SeppOverlay/releases/latest/download/SeppOverlay.exe">⬇️ Kostenlos herunterladen</a> -->
+    <span class="soon">⏳ Version 3.0: Download kommt bald</span>
+    <a class="btn ghost" href="#neu">Das ist neu</a>
   </p>
   <p class="free">SO ist und bleibt kostenlos für alle. Es gibt keine Version zum Kaufen.</p>
+  <div class="phones">
+    <figure><img src="bilder/weihnachten.webp" width="540" height="960" alt="Startbild im Weihnachts-Thema mit Schnee, Tannenbaum und Countdown"><figcaption>Startbild, Thema Weihnachten</figcaption></figure>
+    <figure><img src="bilder/live.webp" width="540" height="960" alt="Overlay im Neon-Thema mit Follow-Alert, Like-Ziel, Top-Likern und Rahmen"><figcaption>Overlay im Live, Thema Neon</figcaption></figure>
+    <figure><img src="bilder/gold.webp" width="540" height="960" alt="Ende-Bild in Gold mit Likes, neuen Followern und Danke an die Unterstützer"><figcaption>Ende-Bild, Look Gold-Gala</figcaption></figure>
+  </div>
 </div>
 </header>
 
@@ -59,27 +95,58 @@ code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
 
 <section>
   <h2>Was ist SeppOverlay?</h2>
-  <p>SeppOverlay ist ein kostenloses Programm für Windows, das deinen TikTok-LIVE-Stream mit Overlays aufwertet. Wenn jemand dir ein Geschenk schickt, dir folgt oder teilt, erscheint das sofort als Alert im Stream. Dazu gibt es Zähler, Ziele, Umfragen, Glücksrad, Gewinnspiele und vieles mehr.</p>
-  <p>SO läuft lokal auf deinem Computer. Du brauchst kein Konto bei SO, kein Passwort und kein Abo. Mit einem Klick fügst du die Overlays in TikTok LIVE Studio ein.</p>
-  <div class="note">Hinweis: SeppOverlay ist ein unabhängiges Hobby-Projekt. Es steht in keiner Verbindung zu TikTok oder ByteDance.</div>
+  <p>SeppOverlay ist ein kostenloses Programm für Windows, das deinen TikTok-LIVE-Stream mit Overlays aufwertet. Wenn dir jemand ein Geschenk schickt, dir folgt oder dein Live teilt, erscheint das sofort als Alert im Stream. Dazu gibt es Zähler, Ziele, Umfragen, Glücksrad, Quiz und vieles mehr.</p>
+  <p>SO läuft auf deinem Computer. Du brauchst kein Konto bei SO, kein Passwort und kein Abo. Die Overlays fügst du als Link in TikTok LIVE Studio ein.</p>
+  <div class="note">SeppOverlay ist ein unabhängiges Hobby-Projekt. Es steht in keiner Verbindung zu TikTok oder ByteDance.</div>
+</section>
+
+<section id="neu">
+  <h2>Neu in Version 3.0 <span class="tag">kommt bald</span></h2>
+  <h3>🖥️ Start-, Pause- und Ende-Bild</h3>
+  <p>Zeig deinen Zuschauern, dass es gleich losgeht: mit Countdown, fester Uhrzeit oder bis du selbst klickst. Es gibt 66 fertige Looks, und auf Wunsch folgt das Bild deinem Thema. Hintergrund, Schrift, Animationen und Übergänge stellst du selbst ein. Ein- und ausschalten kannst du es am PC, am Handy oder am Stream Deck.</p>
+  <div class="strip" tabindex="0" role="region" aria-label="Beispiele für Start-, Pause- und Ende-Bilder">
+    <figure><img src="bilder/neon.webp" width="540" height="960" alt="Startbild im Look Neon-Arcade" loading="lazy"><figcaption>Neon-Arcade</figcaption></figure>
+    <figure><img src="bilder/comic.webp" width="540" height="960" alt="Startbild im Look Comic" loading="lazy"><figcaption>Comic</figcaption></figure>
+    <figure><img src="bilder/halloween.webp" width="540" height="960" alt="Pausenbild im Halloween-Thema" loading="lazy"><figcaption>Halloween</figcaption></figure>
+    <figure><img src="bilder/hamburg.webp" width="540" height="960" alt="Startbild im Thema Hamburg Nacht" loading="lazy"><figcaption>Hamburg Nacht</figcaption></figure>
+    <figure><img src="bilder/lava.webp" width="540" height="960" alt="Startbild im Thema Nether und Lava" loading="lazy"><figcaption>Nether &amp; Lava</figcaption></figure>
+    <figure><img src="bilder/ozean.webp" width="540" height="960" alt="Pausenbild im Look Ozean" loading="lazy"><figcaption>Ozean</figcaption></figure>
+  </div>
+  <div class="grid">
+    <div class="card"><b>🛒 SeppCoins-Shop</b><p>Zuschauer sammeln SeppCoins und lösen sie per Chat-Befehl ein: Sounds, Animationen, Grüße, Aufgaben für dich und mehr. Der Shop ist zu, bis du ihn öffnest.</p></div>
+    <div class="card"><b>🎡 Glücksrad</b><p>Neu gebaut, mit großer Schrift, Namen und Warteschlange. Es dreht sich erst, wenn du es freigibst.</p></div>
+    <div class="card"><b>❓ Chat-Quiz</b><p>Eigene Fragen mit A bis D oder freier Antwort. Wer richtig liegt, bekommt SeppCoins.</p></div>
+    <div class="card"><b>🎵 Spotify-Anzeige</b><p>Zeigt Lied, Künstler und Cover im Stream. Dafür brauchst du Spotify Premium und richtest die Verbindung einmal selbst ein.</p></div>
+    <div class="card"><b>📡 Live-Monitor</b><p>Chat, Aktionen und Alerts auf einen Blick, passend zu dem Overlay, das gerade offen ist.</p></div>
+    <div class="card"><b>👥 Zuschauer</b><p>Wer war wie lange da? Mit Besuchen, Likes, Notizen und Treue-Serie über mehrere Lives.</p></div>
+    <div class="card"><b>🛟 Sicheres Speichern</b><p>Jeden Tag eine Sicherung deiner Einstellungen. Eine beschädigte Datei repariert SO selbst.</p></div>
+    <div class="card"><b>⬆️ Updates in SO</b><p>SO meldet neue Versionen und tauscht sich nach deinem Klick selbst aus. Nie während deines Lives.</p></div>
+  </div>
+</section>
+
+<section id="funktionen">
+  <h2>Die wichtigsten Funktionen</h2>
+  <div class="grid">
+    <div class="card"><b>🔔 Alerts</b><p>Follows, Geschenke, Shares, Abos und erreichte Ziele – mit Sound, Text, Bild und Animation.</p></div>
+    <div class="card"><b>🎁 Geschenk-Animationen</b><p>Eigene Animationen für beliebte Geschenke, dazu große Shows über das ganze Bild.</p></div>
+    <div class="card"><b>📊 40 Arten von Widgets</b><p>Zähler, Ziele, Ranglisten, letzte Ereignisse, Fan-Wand, Laufband, Uhr und mehr.</p></div>
+    <div class="card"><b>🎨 54 Themen</b><p>Feiertage, Jahreszeiten, Sport, Shows, Länder, Spiele und Stile. Dein Setup bleibt, nur die Optik wechselt.</p></div>
+    <div class="card"><b>🖼️ Rahmen</b><p>Über 100 Rahmen für Kamera und Fenster, dazu 60 Rahmen für das ganze Bild.</p></div>
+    <div class="card"><b>🔊 148 eigene Sounds</b><p>Auch per Chat-Befehl wie <code>!applaus</code>. Eigene Sounds kannst du hochladen und kürzen.</p></div>
+    <div class="card"><b>🎮 Spiele</b><p>Glücksrad, Umfrage, Gewinnspiel, Gift-Battle, Subathon-Timer, Spielstand und Vorlesen per Windows-Stimme.</p></div>
+    <div class="card"><b>🛡️ Schutz</b><p>Wortfilter, Sperrliste und Link-Filter. Mit einem Knopf ist alles stumm.</p></div>
+    <div class="card"><b>📱 Handy und Stream Deck</b><p>Steuere dein Live vom Handy im selben WLAN oder mit dem mitgelieferten Plugin für Stream Deck.</p></div>
+    <div class="card"><b>📈 Live-Berichte</b><p>Nach jedem Live ein Bericht mit Kurve und Top-Unterstützern, dazu ein Bild zum Teilen.</p></div>
+    <div class="card"><b>🧭 Einfach und Profi</b><p>Der Einfach-Modus zeigt nur das Wichtigste, der Profi-Modus alles. Mit Suche und Rückgängig-Knopf.</p></div>
+    <div class="card"><b>✅ Live-Check</b><p>Zeigt vor dem Live, was noch fehlt, und führt dich Schritt für Schritt durch den Start.</p></div>
+  </div>
 </section>
 
 <section>
-  <h2>Die wichtigsten Funktionen</h2>
-  <div class="grid">
-    <div class="card"><b>🔔 Alerts</b><p>Follows, Geschenke, Shares, Abos und Ziele erreicht – mit Sound, Text und Animation.</p></div>
-    <div class="card"><b>📊 Widgets</b><p>Likes-Zähler, Ziel-Balken, Top-Unterstützer, Geschenk-Tafel, letzte Ereignisse, Uhr und mehr.</p></div>
-    <div class="card"><b>🎨 Themen</b><p>40 fertige Looks: Feiertage, Jahreszeiten, Sport-Turniere, Shows und 9 Länder – passt zu deinem eigenen Setup, mit einem Klick zurück.</p></div>
-    <div class="card"><b>🖼️ Rahmen</b><p>Fast 100 Rahmen-Vorlagen für deine Kamera und Fenster – von schlicht über Stadion bis Landesfarben.</p></div>
-    <div class="card"><b>🔊 Sounds</b><p>110 eigene Sounds (auch Stadion, Torjubel und Länder-Klänge), Chat-Befehle wie <code>!applaus</code> und eigene Sounds hochladen.</p></div>
-    <div class="card"><b>🎮 Spiele</b><p>Glücksrad, Chat-Umfrage, Gewinnspiel, Gift-Battle, Subathon-Timer, Spielstand mit TOR!-Effekt und Vorlesen per Windows-Stimme.</p></div>
-    <div class="card"><b>⭐ Treue-Punkte</b><p>Zuschauer sammeln Punkte, es gibt eine Rangliste und Sounds, die man mit Punkten kauft.</p></div>
-    <div class="card"><b>🛡️ Schutz</b><p>Wortfilter, Sperrliste für Trolle und Link-Filter. Mit einem Knopf stummschalten.</p></div>
-    <div class="card"><b>📱 Handy-Fernbedienung</b><p>Steuere deinen Stream vom Handy aus, über QR-Code im selben WLAN.</p></div>
-    <div class="card"><b>🎛️ Stream Deck</b><p>Ein Plugin für Elgato Stream Deck ist dabei und wird mit einem Klick installiert.</p></div>
-    <div class="card"><b>📈 Live-Berichte</b><p>Nach jedem Stream ein Bericht mit Kurve, Top-Unterstützern und einem Bild zum Teilen.</p></div>
-    <div class="card"><b>🧭 Einfach & Profi</b><p>Der Einfach-Modus zeigt nur das Wichtigste. Im Profi-Modus gibt es alle Einstellungen. Dazu: Suche über alles, Rückgängig-Knopf und „Jetzt live gehen“ Schritt für Schritt.</p></div>
-  </div>
+  <h2>So sieht SO aus</h2>
+  <p>Links wählst du aus, in der Mitte stellst du ein, rechts siehst du sofort das Ergebnis.</p>
+  <img class="shot" src="bilder/gestalten.webp" width="1400" height="897" loading="lazy" alt="Die Seite Gestalten in SeppOverlay: links die Liste der Widgets, in der Mitte die Einstellungen, rechts die Vorschau">
+  <img class="shot" src="bilder/themen.webp" width="1400" height="897" loading="lazy" alt="Die Seite Themen in SeppOverlay mit Vorschaubildern für Weihnachten, Advent, Silvester und Winter">
 </section>
 
 <section id="einrichten">
@@ -89,7 +156,7 @@ code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
     <li><b>TikTok-Namen eingeben.</b> Gib deinen Namen ohne @ ein und klicke auf „Verbinden“, sobald du live bist.</li>
     <li><b>Overlay wählen.</b> Nimm ein fertiges Komplett-Overlay oder ein Thema. Du kannst alles später ändern.</li>
     <li><b>In TikTok LIVE Studio einfügen.</b> Im Studio als Quelle „Link“ hinzufügen und den Link aus SO einfügen. Das Overlay über das ganze Bild ziehen.</li>
-    <li><b>Testen.</b> Oben auf „Test“ klicken: Alerts und Widgets laufen durch, ohne dass du live sein musst.</li>
+    <li><b>Testen.</b> Oben auf ▶ klicken: Alerts und Widgets laufen durch, ohne dass du live sein musst.</li>
   </ol>
 </section>
 
@@ -100,42 +167,56 @@ code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px}
     <tr><td>Betriebssystem</td><td>Windows 10 oder Windows 11</td></tr>
     <tr><td>Streaming-Programm</td><td>TikTok LIVE Studio</td></tr>
     <tr><td>Internet</td><td>Für die Verbindung zu TikTok LIVE</td></tr>
-    <tr><td>Optional</td><td>Stream Deck (Elgato), Handy im selben WLAN</td></tr>
+    <tr><td>Speicherplatz</td><td>Etwa 100 MB für das Programm. Für Updates sollten rund 300 MB frei sein</td></tr>
+    <tr><td>Optional</td><td>Stream Deck (Elgato), Handy im selben WLAN, Spotify Premium für die Lied-Anzeige</td></tr>
     <tr><td>Kosten</td><td>Kostenlos</td></tr>
   </table>
 </section>
 
-<section>
+<section id="datenschutz">
   <h2>Datenschutz</h2>
-  <ul>
-    <li>SO läuft auf deinem Computer. Deine Einstellungen und Zuschauerdaten bleiben dort im Ordner <code>data</code>.</li>
-    <li>SO fragt kein Passwort ab und braucht keinen Login bei SO.</li>
-    <li>SO sammelt keine Daten über dich und verschickt nichts an den Entwickler.</li>
-    <li>Die Handy-Fernbedienung funktioniert nur im eigenen WLAN und nur mit dem Code aus dem QR-Bild.</li>
+  <p>SO läuft auf deinem Computer. Der Entwickler bekommt keine Daten von dir. Damit das Programm arbeiten kann, spricht es mit diesen Diensten:</p>
+  <table>
+    <tr><th>Dienst</th><th>Wofür und was</th></tr>
+    <tr><td>TikTok</td><td>Sobald du dich verbindest: SO liest dein öffentliches Live (Chat, Likes, Geschenke, Follower, Profilbilder).</td></tr>
+    <tr><td>Euler Stream</td><td>Hilft beim Verbindungsaufbau zum Live. Dabei werden die Nummer deines Live-Raums und deine Internet-Adresse übertragen.</td></tr>
+    <tr><td>GitHub</td><td>SO fragt nach, ob es eine neue Version gibt, und lädt sie von dort. GitHub sieht dabei deine Internet-Adresse. Die automatische Abfrage kannst du abschalten.</td></tr>
+    <tr><td>Spotify</td><td>Nur wenn du es selbst verbindest: SO liest, welches Lied gerade läuft.</td></tr>
+  </table>
+  <ul class="plain">
+    <li><span>📁</span>Deine Einstellungen und die Daten deiner Zuschauer (Name, Besuche, SeppCoins, Notizen) bleiben im Ordner <code>data</code> auf deinem Computer. Dort kannst du sie jederzeit löschen.</li>
+    <li><span>🔑</span>SO fragt nie nach deinem TikTok-Passwort. Bei Spotify meldest du dich auf der Seite von Spotify an.</li>
+    <li><span>📱</span>Die Handy-Fernbedienung geht nur im eigenen WLAN und nur mit dem Code aus dem QR-Bild.</li>
   </ul>
+  <p>Zur Webseite selbst: <a href="../datenschutz.html">Datenschutzerklärung</a></p>
 </section>
 
-<section>
+<section id="fragen">
   <h2>Häufige Fragen</h2>
   <details><summary>Kostet SeppOverlay etwas?</summary><p>Nein. SO ist kostenlos für alle. Es gibt kein Abo, keine Premium-Version und keine Käufe im Programm.</p></details>
+  <details><summary>Sind SeppCoins echtes Geld?</summary><p>Nein. SeppCoins sind Treuepunkte nur für deinen Stream. Man kann sie nicht kaufen und sie werden nie ausgezahlt. Wetten gibt es in SO nicht.</p></details>
   <details><summary>Muss ich ein Konto anlegen?</summary><p>Nein. Du brauchst nur deinen TikTok-Namen, um dich mit deinem Live zu verbinden.</p></details>
-  <details><summary>Ein Alert erscheint nicht im Stream. Was tun?</summary><p>Prüfe, ob du live bist und SO verbunden ist (oben steht der Status). Starte danach einmal den Test. Bleibt es, schreib uns über den Knopf „Nachricht an SeppDev“ in den Einstellungen.</p></details>
-  <details><summary>Funktioniert es auch mit anderen Streaming-Programmen?</summary><p>SO ist für TikTok LIVE Studio gebaut. Die Overlays sind Web-Links, sie können aber auch in anderen Programmen als Browser-Quelle genutzt werden.</p></details>
-  <details><summary>Wer hat SO gemacht?</summary><p>SO wurde von SeppDev mit Unterstützung von KI programmiert.</p></details>
+  <details><summary>Windows warnt beim ersten Start. Warum?</summary><p>SO hat kein gekauftes Zertifikat, deshalb kann Windows den Hinweis „Der Computer wurde durch Windows geschützt“ zeigen. Lade SO nur von dieser Seite oder von <a href="https://github.com/SeppelNet/SeppOverlay">github.com/SeppelNet/SeppOverlay</a>. Mit „Weitere Informationen“ und „Trotzdem ausführen“ startest du es.</p></details>
+  <details><summary>Ein Alert erscheint nicht im Stream. Was tun?</summary><p>Prüf auf der Startseite den „Live-Check“. Er zeigt, was fehlt. Starte danach einmal den Test. Hilft das nicht, schreib mir über „Nachricht an SeppDev“ in den Einstellungen.</p></details>
+  <details><summary>Geht es auch mit anderen Streaming-Programmen?</summary><p>SO ist für TikTok LIVE Studio gebaut. Die Overlays sind Web-Links und lassen sich auch in anderen Programmen als Browser-Quelle einfügen.</p></details>
+  <details><summary>Wer hat SO gemacht?</summary><p>SO ist von SeppDev, mit KI programmiert.</p></details>
 </section>
 
-<section>
+<section id="kontakt">
   <h2>Kontakt</h2>
-  <p>Fragen, Fehler oder Ideen? Schreib an <a href="mailto:info@seppdev.de" style="color:#b9c8ff">info@seppdev.de</a> oder nutze in SO den Knopf „Nachricht an SeppDev“. Dabei wird nur die Version und dein Modus vorausgefüllt, du schickst die Nachricht selbst ab.</p>
+  <p>Fragen, Fehler oder Ideen? Schreib an <a href="mailto:info@seppdev.de">info@seppdev.de</a> oder nutze in SO den Knopf „Nachricht an SeppDev“. Du schickst die Nachricht selbst ab.</p>
 </section>
 
 </div>
+</main>
 
 <footer>
   <div class="wrap">
-    SeppOverlay (SO) · Version 2.1.0 · kostenlos · mit KI programmiert von SeppDev<br>
-    Kein offizielles Produkt von TikTok oder ByteDance.
+    SeppOverlay (SO) · Version 3.0 kommt bald · kostenlos · mit KI programmiert von SeppDev<br>
+    Kein offizielles Produkt von TikTok oder ByteDance. Namen und Zahlen auf den Bildern sind Beispiele.<br>
+    <a href="../">SeppDev</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a>
   </div>
 </footer>
+<script src="../ticker.js?v=3"></script>
 </body>
 </html>
